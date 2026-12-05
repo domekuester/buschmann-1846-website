@@ -1,0 +1,1601 @@
+/* ==========================================================================
+   Buschmann 1846 — Flagship Stylesheet v3 (Vertikale Neukomposition)
+
+   Leitidee: Die Seite ist die digitale Welt des Logos, nicht eine helle
+   Seite mit einem Logo darauf. Das Original-Signet ist eine navyfarbene
+   Scheibe mit hellen Linien — auf Navy löst sich die Scheibe in der Fläche
+   auf und nur die Linienzeichnung bleibt. Daraus folgt alles:
+
+   Navy/Markenblau = Architektur · Porzellan/Elfenbein = Atempausen ·
+   Champagner = sichtbares Liniensystem · Fotos = vertikale Fenster.
+
+   Schriftrollen: Instrument Sans trägt die Struktur (~70 %),
+   Newsreader ist die gezielte historische Stimme (~30 %).
+   ========================================================================== */
+
+/* ---------- Schriften (lokal, variabel, OFL) ---------- */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('../fonts/newsreader-normal-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/instrument-sans-normal-latin.woff2') format('woff2');
+}
+/* Die kursiven Schnitte sind bewusst nicht deklariert: Die Seite setzt
+   nirgends kursiv, Chrome lud instrument-sans-italic (31,8 kB) aber
+   trotzdem über die @font-face-Regel nach. Die Dateien liegen weiterhin
+   unter assets/fonts/ — wird Kursivsatz je gebraucht, hier wieder
+   deklarieren (Newsreader italic wiegt 147 kB). */
+
+/* ---------- Marken-Tokens ---------- */
+:root {
+  /* Navy-Architektur */
+  --navy-night:  #061729;
+  --navy-brand:  #0A2139;
+  --blue-brand:  #123F66;   /* kräftiges Markenblau — echte Fläche */
+  --blue-bright: #17527F;   /* leuchtendes Tiefblau — hellste Blaustufe */
+  --blue-deep:   #0B2D4A;
+
+  /* Heller Gegenpol — drei Stufen statt zwei, damit Einordnung und
+     Geschichte nicht als zwei fast gleiche Beigeflächen aufeinanderfolgen. */
+  --porcelain: #FCF9F3;
+  --ivory:     #F3EDDF;
+  --linen:     #EBE0C9;
+
+  /* Wärme */
+  --choc: #21120D;
+
+  /* Champagner — sichtbares Liniensystem */
+  --champagne:       #C59A52;
+  --champagne-light: #DDBF83;
+  --champagne-dark:  #9A6E30;
+  /* Textvariante für Champagner auf hellem Grund. Sie muss den dunkelsten
+     hellen Grund tragen, und das ist seit der neuen Farbfolge Leinen:
+     der bisherige Wert #855D26 lag dort bei 4.47:1 und damit knapp unter
+     der Grenze. #7E5722 erreicht Leinen 4.9, Elfenbein 5.5 und Porzellan
+     6.1:1 und bleibt tonal im Champagnerbereich. */
+  --champagne-ink:   #7E5722;
+
+  /* Text */
+  --text-dark:      #101923;
+  --text-warm:      #3F3932;
+  --text-secondary: #746D64;
+  --on-dark:        #F3EDDF;
+  --body-on-dark:   rgba(243, 237, 223, .86);
+  --dim-on-dark:    rgba(243, 237, 223, .58);
+
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+
+  /* Typografische Rollen — Sans führt, Serif akzentuiert */
+  --t-hero:      clamp(2.5rem, 4.4vw, 3.9rem);   /* Hero Sans Display */
+  --t-hero-ser:  clamp(2.4rem, 4.2vw, 3.7rem);   /* Hero Serif-Akzent */
+  --t-display:   clamp(1.85rem, 3vw, 2.75rem);   /* Section Sans Display */
+  --t-serif-dsp: clamp(1.9rem, 3.1vw, 2.8rem);   /* Editorial Serif Display */
+  --t-sub:       clamp(1.2rem, 1.7vw, 1.45rem);  /* Subheading */
+  --t-year:      clamp(1.8rem, 2.8vw, 2.5rem);   /* Timeline Year (Serif) */
+  --t-intro:     clamp(1.2rem, 1.9vw, 1.55rem);
+  --t-body-lg:   1.1rem;
+  --t-body:      1.0625rem;
+  --t-label:     .7rem;                           /* UI Label / Kicker */
+  --t-nav:       .78rem;
+  --t-claim:     clamp(1.6rem, 2.5vw, 2.3rem);
+
+  --container: 1240px;
+  --wide: 1400px;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --spine-w: 12px;
+  --section-pad: clamp(4.5rem, 10vh, 8rem);
+
+  /* ---- Mobiles Spacing-System -----------------------------------------
+     Ein einziger Satz Werte für die gesamte Mobilseite, damit Bildpaare,
+     Bild-Text-Abstände und Abschnittswechsel nicht pro Section neu
+     erfunden werden. Die Werte gelten ab 639 px abwärts. */
+  --sp-xs: 8px;    /* Innenabstand eines Bildduos, engste Stufe */
+  --sp-sm: 12px;   /* Standardabstand zwischen Bildern */
+  --sp-md: 22px;   /* Bild ↔ Text */
+  --sp-lg: 34px;   /* Gruppenwechsel innerhalb einer Section */
+  --sp-section: clamp(3.5rem, 13vw, 5.5rem);
+
+  /* ---- Header-Geometrie ----------------------------------------------
+     Alles leitet sich aus der Logogröße ab, damit Logo, Medaillon-Linie,
+     Navigation und Headerkante eine gemeinsame Berechnung teilen. Die
+     beiden Linien entstehen aus denselben Tokens und sind dadurch
+     symmetrisch, statt aus zwei unabhängigen Pixelwerten.
+     Gemessen an assets/img/logo-mark.png: die Scheibe ist ein Kreis von
+     299 × 300 px, ihr Mittelpunkt liegt bei 50,14 % der Bildhöhe. */
+  --head-logo-w: 84px;
+  --head-logo-ratio: .92513;            /* 346 / 374 der Logodatei */
+  --head-logo-h: calc(var(--head-logo-w) * var(--head-logo-ratio));
+  --head-medallion: .5014;              /* Scheibenmitte in der Logodatei */
+  --head-pad-y: 9px;
+  --head-bar-h: calc(var(--head-logo-h) + var(--head-pad-y) * 2);
+  /* Die Linienlänge ist der Ausgangswert, die Luft neben dem Logo leitet
+     sich daraus ab — so hat die Linie immer exakt ihre gestaltete Länge
+     und beidseitig denselben Abstand zu Logo und Navigation. */
+  --head-rule-len: clamp(1.5rem, 2.6vw, 2.75rem);
+  --head-rule-inset: 10px;              /* Abstand Linie ↔ Logo bzw. Navigation */
+  --head-rule-h: 1px;
+  --head-logo-gap: calc(var(--head-rule-len) + var(--head-rule-inset) * 2);
+  --infobar-h: 29px;
+  --head-h: calc(var(--head-bar-h) + var(--infobar-h));
+
+  /* Die Linie liegt exakt auf der Scheibenmitte des Logos. */
+  --head-rule-y: calc(var(--head-pad-y) + var(--head-logo-h) * var(--head-medallion));
+  /* Halbe Logobreite — Ausgangspunkt beider Linien. */
+  --head-logo-half: calc(var(--head-logo-w) / 2);
+
+  /* Champagner-Linien in drei Stärken */
+  --rule-light: rgba(197, 154, 82, .45);
+  --rule-dark:  rgba(221, 191, 131, .30);
+  --rule-hair:  rgba(221, 191, 131, .18);
+}
+@media (max-width: 1023px) {
+  :root {
+    --spine-w: 8px; --section-pad: 4rem;
+    --head-logo-w: 62px; --head-pad-y: 8px; --infobar-h: 26px;
+
+    /* ---- Mobile Headergeometrie ---------------------------------------
+       Der Header ist mobil ein eigenes Markenobjekt mit zwei Zuständen:
+       oben Bedienzeile + Markenzeile, gescrollt nur die Bedienzeile.
+       Beide Höhen sind Tokens, weil Wirbelsäule, Sprungmarken und der
+       Abstand des Heros davon abhängen — sonst driften vier Werte
+       auseinander. Die Notch-Höhe kommt oben drauf, nie als Magic Number. */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --mhead-row:  60px;                       /* Bedienzeile */
+    --mhead-mark: 26px;                       /* Markenzeile mit Linie */
+    --mhead-logo:    54px;                    /* Zustand A */
+    --mhead-logo-sm: 40px;                    /* Zustand B */
+    --head-h:    calc(var(--safe-top) + var(--mhead-row) + var(--mhead-mark));
+    --head-h-sm: calc(var(--safe-top) + var(--mhead-row));
+  }
+}
+
+/* ---------- Basis ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--text-warm);
+  background: var(--porcelain);
+  font-size: var(--t-body);
+  line-height: 1.68;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+.brandhead, .m-menu, .on-dark, footer { --focus-color: var(--champagne); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--focus-color, var(--champagne-ink));
+  outline-offset: 3px;
+}
+section[id] { scroll-margin-top: calc(var(--head-h) + 12px); }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--navy-brand); color: var(--on-dark);
+  padding: .8rem 1.4rem; font-size: .9rem; text-decoration: none;
+}
+.skip-link:focus { left: 0; }
+
+.inner { max-width: var(--container); margin-inline: auto; }
+.inner-wide { max-width: var(--wide); margin-inline: auto; }
+
+/* ---------- Markenwirbelsäule ---------- */
+.spine {
+  position: fixed; left: 0; top: var(--head-h); bottom: 0;
+  width: var(--spine-w); background: var(--navy-brand); z-index: 40;
+  border-right: 1px solid var(--rule-dark);
+}
+main, footer { padding-left: var(--spine-w); }
+
+/* ==========================================================================
+   1 · MARKENKOPF — durchgehend Navy, Logo sitzt in der Fläche
+   ========================================================================== */
+.brandhead { position: sticky; top: 0; z-index: 50; background: var(--navy-brand); }
+
+.infobar {
+  background: var(--navy-night); color: var(--champagne-light);
+  font-size: .66rem; font-weight: 500;
+  letter-spacing: .24em; text-transform: uppercase;
+  height: var(--infobar-h); padding-inline: var(--pad);
+  display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; overflow: hidden;
+}
+.infobar .m-only { display: none; }
+
+.site-head {
+  height: var(--head-bar-h);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 0 var(--pad); position: relative;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+/* Signature 1 — Medaillon-Linie.
+   Beide Linien entstehen aus denselben Tokens und spiegeln sich exakt:
+   sie sitzen auf der Scheibenmitte des Logos und leben ausschließlich in
+   der Luft zwischen Logo und Navigation. Dadurch können sie die Navigation
+   nicht durchstreichen, und ihre Länge ist unabhängig davon, dass die
+   linke Navigationsgruppe zwei und die rechte drei Einträge hat. */
+.site-head::before, .site-head::after {
+  content: ""; position: absolute;
+  top: var(--head-rule-y);
+  height: var(--head-rule-h);
+  pointer-events: none;
+}
+.site-head::before, .site-head::after { width: var(--head-rule-len); }
+.site-head::before {
+  right: calc(50% + var(--head-logo-half) + var(--head-rule-inset));
+  background: linear-gradient(90deg, transparent, var(--champagne));
+}
+.site-head::after {
+  left: calc(50% + var(--head-logo-half) + var(--head-rule-inset));
+  background: linear-gradient(90deg, var(--champagne), transparent);
+}
+
+.site-nav { display: flex; gap: 2.2rem; }
+.site-nav.left  { justify-self: end; }
+.site-nav.right { justify-self: start; }
+.site-nav a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px;
+  color: var(--on-dark); text-decoration: none; font-size: var(--t-nav);
+  font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  position: relative; padding: .4rem 0; white-space: nowrap;
+  transition: color .2s ease-out;
+}
+/* Der Hover-Strich sitzt auf der Grundlinie, nicht auf der Medaillonachse —
+   er soll das Wort unterstreichen, nicht durchstreichen. */
+.site-nav a::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
+  background: var(--champagne-light);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .2s ease-out;
+}
+.site-nav a:hover { color: var(--champagne-light); }
+.site-nav a:hover::after, .site-nav a:focus-visible::after { transform: scaleX(1); }
+
+/* Das Logo bestimmt die Headerhöhe und bekommt links und rechts dieselbe
+   Luft — daraus entsteht der Raum für die beiden Medaillon-Linien. */
+.logo {
+  line-height: 0; position: relative; z-index: 5; display: block;
+  margin-inline: var(--head-logo-gap);
+}
+.logo img { width: var(--head-logo-w); height: auto; }
+.menu-btn, .menu-fallback { display: none; text-decoration: none; }
+.has-menu .menu-fallback, html:not(.has-menu) button.menu-btn { display: none; }
+#footer-nav, .legal-section h2[id] { scroll-margin-top: calc(var(--head-h) + 12px); }
+/* Die Markenzeile ist ein rein mobiles Element — auf Desktop tragen
+   Infobar und die beiden Medaillonlinien im Header dieselbe Aufgabe. */
+.head-mark { display: none; }
+
+/* ---------- Sprachwahl DE · EN ----------
+   Sie sitzt absolut am rechten Headerrand und belegt deshalb keine
+   Rasterspalte — die Symmetrie von 1fr auto 1fr um das zentrale Logo
+   bleibt unangetastet, das Signet steht weiter exakt mittig.
+   Kein Rahmen, keine Pille, kein Toggle: zwei Kürzel, getrennt von
+   derselben Champagner-Haarlinie, die auch Header und Timeline führen. */
+.lang {
+  position: absolute; right: var(--pad); top: 50%;
+  transform: translateY(-50%);
+  display: flex; align-items: center;
+}
+.lang a {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
+  color: var(--dim-on-dark); text-decoration: none;
+  font-family: var(--sans); font-size: var(--t-nav); font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  transition: color .2s ease-out;
+}
+.lang a:hover { color: var(--champagne-light); }
+/* Trennlinie zwischen den beiden Kürzeln */
+.lang a + a::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 1px; height: 11px; margin-top: -5.5px;
+  background: var(--rule-dark);
+}
+/* Aktive Sprache: heller UND mit Medaillonpunkt. Der aktive Zustand darf
+   nicht allein an der Farbe hängen — der Punkt ist das nicht-farbliche
+   Signal und greift die Logo-Scheibe auf. */
+.lang a[aria-current] { color: var(--on-dark); }
+.lang a[aria-current]::after {
+  content: ""; position: absolute; left: 50%; bottom: 7px;
+  width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--champagne);
+}
+
+/* ---------- Menü- und Schliessen-Marke ----------
+   Zwei präzise Linien statt der üblichen drei Hamburgerbalken: die untere
+   ist kürzer und nimmt damit dieselbe asymmetrische Geste auf wie die
+   Medaillonlinie im Header. Im Overlay kreuzen sich dieselben zwei Linien
+   zum Schliessen-Zeichen — gleiche Geometrie, andere Aufgabe. */
+.mb-lines {
+  display: inline-block; width: 22px; height: 12px;
+  position: relative; flex: none;
+}
+.mb-lines span {
+  position: absolute; left: 0; height: 1.5px; background: var(--on-dark);
+  transition: transform .2s cubic-bezier(.22,.61,.36,1), width .2s ease-out;
+}
+.mb-lines span:first-child { top: 2px;  width: 22px; }
+.mb-lines span:last-child  { top: 9px;  width: 13px; }
+.menu-btn:hover .mb-lines span:last-child { width: 22px; }
+.mb-lines.is-x span { top: 5px; width: 20px; }
+.mb-lines.is-x span:first-child { transform: rotate(45deg); }
+.mb-lines.is-x span:last-child  { transform: rotate(-45deg); }
+
+/* ---------- Mobiles Menü ---------- */
+.m-menu {
+  position: fixed; inset: 0; background: var(--navy-brand); z-index: 100;
+  padding: calc(env(safe-area-inset-top, 0px) + 1rem) var(--pad)
+           calc(env(safe-area-inset-bottom, 0px) + 2rem);
+  flex-direction: column; display: none;
+  overflow-y: auto;
+}
+.m-menu.open { display: flex; }
+.m-close {
+  align-self: flex-end;
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: none; border: none; color: var(--on-dark); cursor: pointer;
+  font-family: var(--sans); font-size: var(--t-nav); font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  min-width: 44px; min-height: 44px;
+}
+/* Kleines Markenzeichen im Overlay — dieselbe Linienzeichnung wie im
+   Header, damit das Menü als Teil desselben Objekts liest. */
+.m-sign {
+  width: 46px; height: auto; margin: 1.4rem 0 2.2rem;
+  opacity: .9;
+}
+/* Nur die direkte Kind-Navigation: .m-lang ist ebenfalls ein <nav>, liegt
+   aber verschachtelt in .m-sec und darf diese Displaygroessen nicht erben. */
+.m-menu > nav { display: flex; flex-direction: column; }
+.m-menu > nav a {
+  font-family: var(--sans); font-size: clamp(1.6rem, 7.4vw, 2.1rem);
+  font-weight: 500; letter-spacing: -.025em;
+  color: var(--on-dark); text-decoration: none; line-height: 1.1;
+  display: flex; align-items: center; gap: .85rem;
+  min-height: 56px; padding: .35rem 0;
+  border-top: 1px solid var(--rule-hair);
+  transition: color .2s ease-out;
+}
+.m-menu > nav a:last-child { border-bottom: 1px solid var(--rule-hair); }
+/* Champagner-Medaillonmarke je Eintrag — sie füllt sich beim Antippen und
+   ist damit die einzige Bewegung im Menü. */
+.mn-mark {
+  width: 7px; height: 7px; flex: none; border-radius: 50%;
+  border: 1px solid var(--champagne); opacity: .55;
+  transition: opacity .2s ease-out, background-color .2s ease-out;
+}
+.m-menu > nav a:hover, .m-menu > nav a:focus-visible { color: var(--champagne-light); }
+.m-menu > nav a:hover .mn-mark, .m-menu > nav a:focus-visible .mn-mark {
+  opacity: 1; background: var(--champagne);
+}
+.m-sec {
+  margin-top: auto; padding-top: 1.6rem;
+  border-top: 1px solid var(--rule-dark);
+  color: var(--dim-on-dark); font-size: .88rem; line-height: 1.8;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.m-sec p { min-width: 0; }
+/* Sprachwechsel auch im geöffneten Menü erreichbar.
+   flex: none ist nötig — sonst schrumpft der Schalter unter die Breite
+   seiner beiden 44-px-Flächen und bricht zweizeilig um. */
+.m-lang { display: flex; align-items: center; flex: none; }
+.m-lang a {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
+  color: var(--dim-on-dark); text-decoration: none;
+  font-size: .74rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.m-lang a + a::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 1px; height: 11px; margin-top: -5.5px; background: var(--rule-dark);
+}
+.m-lang a[aria-current] { color: var(--on-dark); }
+.m-lang a[aria-current]::after {
+  content: ""; position: absolute; left: 50%; bottom: 9px;
+  width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--champagne);
+}
+
+/* ==========================================================================
+   2 · HERO — die Fassade bekommt die Hauptrolle
+   Bild im Seitenverhältnis 3:2 = exakt das Originalformat, also
+   vollständig sichtbar. Der Text steht daneben, nie darüber.
+   ========================================================================== */
+.hero {
+  background: var(--navy-brand); color: var(--on-dark);
+  /* Links auf dieselbe Achse wie alle .inner-Sektionen, rechts randlos —
+     dadurch teilt der Hero die Seitenachse, ohne das Bild zu beschneiden. */
+  padding: clamp(2rem, 4vh, 3.4rem) 0 clamp(2.4rem, 5vh, 4rem)
+           max(var(--pad), calc((100% - var(--container)) / 2));
+  display: grid; grid-template-columns: minmax(15rem, 23rem) 1fr;
+  gap: clamp(1.5rem, 3vw, 4rem); align-items: center;
+}
+.hero-copy { max-width: 23rem; }
+.hero-eyebrow {
+  font-size: var(--t-label); font-weight: 600;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: var(--champagne-light);
+  display: flex; align-items: center; gap: .85rem;
+}
+.hero-eyebrow::after {
+  content: ""; flex: 1; height: 1px; background: var(--rule-dark);
+}
+h1 {
+  margin-top: 1.5rem;
+  font-family: var(--sans); font-size: var(--t-hero);
+  font-weight: 500; line-height: 1.02; letter-spacing: -.035em;
+  color: var(--on-dark);
+}
+/* Der einzige historische Moment im Hero: „Seit 1846." in Newsreader. */
+h1 .since {
+  display: block; margin-top: .12em;
+  font-family: var(--serif); font-size: var(--t-hero-ser);
+  font-weight: 350; letter-spacing: -.015em;
+  color: var(--champagne-light);
+  font-variation-settings: 'opsz' 72;
+}
+.hero-sub {
+  max-width: 34ch; margin-top: 1.5rem;
+  font-size: 1rem; line-height: 1.7; color: var(--body-on-dark);
+}
+.hero-meta {
+  margin-top: 1.8rem; padding-top: 1.1rem;
+  border-top: 1px solid var(--rule-dark);
+  font-size: var(--t-label); font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--champagne-light);
+  display: flex; gap: 1.6rem; flex-wrap: wrap;
+}
+.hero-shot { position: relative; }
+.hero-shot img {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center;
+}
+/* Feine Champagnerkante als Verbindung zur Marke — kein Rahmen ringsum. */
+.hero-shot::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 2px; background: var(--champagne);
+}
+
+/* ==========================================================================
+   3 · SEKTIONS-GRUNDLAGEN
+   ========================================================================== */
+section { padding: var(--section-pad) var(--pad); }
+
+/* Signature 3 — Section-Marke: Ring mit Kern, aus dem Logo-Medaillon
+   abstrahiert, plus Abschnittsnummer. Ersetzt dekorative Kicker-Striche. */
+.kicker {
+  font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--champagne-ink); font-weight: 600; margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: .8rem;
+}
+.k-mark {
+  width: 11px; height: 11px; border-radius: 50%; flex: none;
+  border: 1px solid currentColor; position: relative;
+}
+.k-mark::after {
+  content: ""; position: absolute; inset: 2.5px;
+  border-radius: 50%; background: currentColor;
+}
+.k-num { font-variant-numeric: tabular-nums; opacity: .75; }
+.k-num::after {
+  content: ""; display: inline-block; width: 1.4rem; height: 1px;
+  background: currentColor; opacity: .5;
+  vertical-align: .3em; margin: 0 .1rem 0 .8rem;
+}
+
+/* Section Sans Display — die strukturelle Hauptstimme */
+h2 {
+  font-family: var(--sans); font-size: var(--t-display);
+  font-weight: 500; line-height: 1.1; letter-spacing: -.03em;
+  color: var(--text-dark); max-width: 20ch;
+  text-wrap: balance;
+}
+/* Editorial Serif Display — nur wo eine historische Stimme gefragt ist */
+h2.serif {
+  font-family: var(--serif); font-size: var(--t-serif-dsp);
+  font-weight: 380; letter-spacing: -.015em; line-height: 1.12;
+  font-variation-settings: 'opsz' 60;
+}
+::selection { background: var(--blue-brand); color: var(--on-dark); }
+
+.on-dark { color: var(--on-dark); }
+.on-dark h2 { color: var(--on-dark); }
+.on-dark .body { color: var(--body-on-dark); }
+.on-dark .kicker { color: var(--champagne-light); }
+.body { max-width: 56ch; margin-top: 1.3rem; }
+.body-lg { font-size: var(--t-body-lg); }
+
+/* ==========================================================================
+   4 · BILDSYSTEM — vertikale Fenster statt Rahmen
+   Jedes Foto ist Material für ein bewusst gesetztes Hochformat.
+   --ratio, --fx, --fy werden pro Bild einzeln kuratiert.
+   ========================================================================== */
+figure { margin: 0; }
+.ph { position: relative; display: block; }
+.ph img {
+  width: 100%;
+  aspect-ratio: var(--ratio, 2 / 3);
+  object-fit: cover;
+  object-position: var(--fx, 50%) var(--fy, 50%);
+}
+/* Champagnerkante: genau eine Ausnahme auf der ganzen Seite. Sie sitzt unter
+   dem Kupferband, das die Bildstrecke eröffnet, und markiert damit den
+   Beginn der Sequenz. Auf mehr als einem Bild wäre es wieder ein Rahmen-
+   system — der Hero trägt seine eigene Kante als Kante zur Navy-Fläche. */
+.ph-edge::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 2px; background: var(--champagne);
+}
+
+/* --------------------------------------------------------------------------
+   Bildfenster — Seitenverhältnis und Fokus je Motiv
+
+   Diese Werte standen früher als style-Attribut am <figure>. Das war eine
+   Falle: Eine Inline-Custom-Property gewinnt gegen jede Media Query, deshalb
+   griffen mobile Ausschnitte teils nicht (Tyll blieb im Desktop-2:3, das
+   Kaffeedetail im 1:2 statt 3:5) und die Galerie musste mit !important
+   dagegenhalten. Hier stehen sie regulär in der Kaskade und lassen sich pro
+   Breakpoint sauber überschreiben.
+   -------------------------------------------------------------------------- */
+.gesch-photo { --ratio: 3/4; --fy: 45%; }   /* Anschlagmaschine: Kessel mittig */
+.pat-lead    { --ratio: 4/5; --fy: 62%; }   /* Tortenstück auf dem Teller */
+/* Die drei Schlussfassungen der Backstube — palette, Gregor, Tyll — sind eine
+   gemeinsam entwickelte Serie: gleiches Format, gleiches warme Bernstein,
+   offene Schatten, feines Korn. Ihre Zusammengehörigkeit steckt bereits in den
+   Dateien. Deshalb liegt hier bewusst KEIN Farbfilter auf den Bildern
+   (brightness/contrast/sepia/saturate): Jeder Filter, der nur eines der drei
+   Motive trifft, würde genau die gemeinsame Gradation wieder auseinander-
+   treiben. Unterschieden werden sie allein über Ausschnitt, Größe, Höhe und
+   Position.
+
+   Jedes Verhältnis entspricht exakt dem ausgelieferten Derivat — was hier
+   steht, ist der Ausschnitt, der in 03-webbilder/build-images.py gerechnet
+   wurde. object-fit beschneidet dadurch nichts nach; die --*-focus-Werte
+   bleiben bei 50 % und sind die Reserve für den Fall, dass ein Anzeige-
+   fenster doch einmal vom Derivat abweicht. */
+.bs-palette {
+  --palette-ratio: 4/5;              /* palette-*.webp — 2672 × 3340 */
+  --palette-focus-x: 50%;
+  --palette-focus-y: 50%;
+  --ratio: var(--palette-ratio);
+  --fx: var(--palette-focus-x);
+  --fy: var(--palette-focus-y);
+}
+.bs-gregor {
+  --gregor-ratio: 2/3;               /* gregor-*.webp — 2666 × 3999 */
+  --gregor-focus-x: 50%;
+  --gregor-focus-y: 50%;
+  --ratio: var(--gregor-ratio);
+  --fx: var(--gregor-focus-x);
+  --fy: var(--gregor-focus-y);
+}
+.cat-photo   { --ratio: 3/4; --fy: 60%; }   /* Butter auf Schokolade */
+.st-photo    { --ratio: 2/3; --fx: 56%; }   /* Gast am Verkaufsfenster */
+.sam-side    { --ratio: 3/5; --fx: 34%; }   /* Kaffeemoment: Person + Maschine */
+.g-copper    { --ratio: 1/4; --fx: 55%; }   /* schmales Leitband der Bildstrecke */
+.g-almonds   { --ratio: 2/5; }
+.g-team      { --ratio: 5/8; }
+.g-cherries  { --ratio: 3/4; --fy: 45%; }
+.g-piping    { --ratio: 4/7; --fx: 46%; }
+.g-coffee    { --ratio: 2/3; }   /* Kaffeemaschine, entspricht coffee-*.webp */
+
+/* ==========================================================================
+   5 · EINORDNUNG
+   ========================================================================== */
+.intro { background: var(--porcelain); padding-block: clamp(4rem, 9vh, 7rem); }
+/* Kein eigener Maßrahmen — die Zeilenlänge begrenzen h2 und .lede selbst,
+   damit der Absatz auf derselben Achse sitzt wie alle anderen Sektionen. */
+.intro h2 {
+  font-family: var(--sans); font-size: var(--t-intro);
+  font-weight: 400; line-height: 1.45; letter-spacing: -.02em;
+  color: var(--text-dark); max-width: 30ch;
+}
+.intro .lede {
+  margin-top: 1.6rem; max-width: 52ch;
+  font-family: var(--sans); font-size: var(--t-body-lg);
+  font-weight: 400; line-height: 1.7; letter-spacing: 0;
+  color: var(--text-warm);
+}
+.intro strong { font-weight: 600; color: var(--blue-brand); }
+
+/* ==========================================================================
+   6 · GESCHICHTE
+   ========================================================================== */
+.geschichte { background: var(--linen); }
+.geschichte .inner {
+  display: grid; grid-template-columns: 1.15fr .85fr;
+  gap: clamp(3rem, 6vw, 6rem); align-items: center;
+}
+.geschichte .body + .body { margin-top: 1.1rem; }
+.geschichte figure { max-width: 24rem; margin-left: auto; }
+
+/* ==========================================================================
+   7 · CHRONOLOGIE — Serif-Jahre mit Champagner-Zeitmarken
+   ========================================================================== */
+.chrono { background: var(--navy-night); }
+/* Linksbündig auf dieselbe Achse wie die Überschrift, nicht zentriert. */
+.chrono ol { list-style: none; max-width: 62rem; margin: 3rem 0 0; }
+.chrono li {
+  display: grid; grid-template-columns: 12rem 1fr; gap: 2.2rem;
+  align-items: baseline; padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule-hair);
+}
+.chrono li:last-child { border-bottom: none; }
+/* Signature 2 — Zeitmarke: feiner Champagnerstrich vor jedem Jahr. */
+.chrono .year {
+  font-family: var(--serif); font-size: var(--t-year);
+  font-weight: 340; color: var(--champagne-light); line-height: 1;
+  letter-spacing: -.015em;
+  font-variation-settings: 'opsz' 44;
+  font-variant-numeric: oldstyle-nums;
+  display: flex; align-items: center; gap: .9rem;
+}
+.chrono .year::before {
+  content: ""; width: 1.6rem; height: 1px; flex: none;
+  background: var(--champagne); opacity: .85;
+}
+.chrono p { color: var(--body-on-dark); font-size: 1rem; max-width: 50ch; }
+
+/* ==========================================================================
+   8 · PÂTISSERIE
+   ========================================================================== */
+.patisserie { background: var(--porcelain); }
+.pat-grid {
+  display: grid; grid-template-columns: .8fr 1.2fr;
+  gap: clamp(2.5rem, 5vw, 5rem); align-items: center; margin-top: 3rem;
+}
+.pat-side { max-width: 42rem; }
+/* Das Zitat sitzt unter einer kurzen Champagnerlinie statt hinter einem
+   farbigen Seitenstreifen — dieselbe Liniensprache wie Header und Timeline,
+   und die Zeile bleibt auf der Achse aller anderen Absätze. */
+blockquote {
+  margin-top: 2.4rem; padding-top: 1.4rem;
+  font-family: var(--serif); font-size: var(--t-sub); font-weight: 400;
+  color: var(--blue-brand); line-height: 1.4;
+  position: relative;
+}
+/* Keine Breitenbegrenzung am Zitat: sie würde auch die Quellenzeile
+   einschnüren, die dann nach zwei Wörtern umbricht. Das Zitat ist kurz
+   genug, um von allein eine Zeile zu bleiben. */
+blockquote::before {
+  content: ""; position: absolute; left: 0; top: 0;
+  width: 2.4rem; height: 1px; background: var(--champagne);
+}
+blockquote cite {
+  display: block; font-family: var(--sans); font-style: normal;
+  font-size: .75rem; color: var(--text-secondary);
+  margin-top: .8rem; letter-spacing: .08em; text-transform: uppercase;
+}
+blockquote cite a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+blockquote cite a:hover { color: var(--text-dark); }
+
+/* ==========================================================================
+   9 · BACKSTUBE — kräftiges Markenblau als echte Fläche
+   ========================================================================== */
+.backstube { background: var(--blue-brand); }
+/* Zwei Spalten, zwei Zeilen — aber die Bildspur läuft über beide Zeilen durch.
+   Vorher stand die Menschen-Zone als eigene, volle Breite unter dem Satz aus
+   Text und Bildern: Bei 1440 px blieben rechts neben Tylls Absatz rund 600 px
+   Navy ohne Aufgabe, und darunter noch einmal die Resthöhe des Porträts. Der
+   Abschnitt war dadurch fast 1000 px hoch und unten zur Hälfte leer.
+
+   Jetzt trägt die linke Spalte die Sprache (Kicker, Headline, Absatz) und
+   darunter — durch eine Haarlinie abgesetzt — den Menschen, der die Arbeit
+   teilt. Die rechte Spalte trägt die Arbeit selbst. Beide Spalten laufen
+   dadurch auf annähernd gleiche Höhe aus, die tote Zone verschwindet ohne
+   einen einzigen zusätzlichen Inhalt. */
+.backstube .inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+  row-gap: clamp(2rem, 3.4vw, 3.2rem);
+  align-items: start;
+}
+.backstube .text-col { grid-column: 1; grid-row: 1; }
+.backstube .bs-pair  { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+.backstube .crew     { grid-column: 1; grid-row: 2; }
+
+/* Vorgang und Mensch, nicht zwei gleiche Poster.
+   Vorher: zwei fast gleich breite Fenster mit bündiger Unterkante — als Paar
+   gerahmter Blätter lesbar, nicht als Komposition. Jetzt führt Gregor als
+   deutlich größeres Hochformat (7 von 12 Spalten, 2:3), die Palette antwortet
+   schmaler und gedrungener daneben (5 Spalten, 4:5).
+
+   Der Versatz ist an den Unterkanten aufgehängt, nicht an den Oberkanten:
+   Gregor steht oben an und schließt früher, die Palette hängt tiefer und
+   endet unten. Das setzt zwei bewusste Bezüge quer über beide Spalten —
+   Gregors Oberkante liegt auf der Oberkante der Textspalte, die Unterkante
+   der Palette auf der Unterkante von Tylls Porträt — während innerhalb des
+   Paares weder Ober- noch Unterkanten fluchten.
+
+   Entscheidend ist, wohin der freie Navy-Raum fällt: Er liegt jetzt OBEN
+   neben der Headline und fließt mit deren Luft und dem Spaltenabstand
+   zusammen. Hing die Palette oben, saß derselbe Raum unten zwischen Tylls
+   Porträt und Gregor — links und rechts von Inhalt eingefasst und damit als
+   Loch lesbar statt als Atem.
+
+   Beide Kanten sind an den Satzspiegel gehängt, nicht an einen Zahlenwert:
+   Die Bildspur wird über beide Rasterzeilen gestreckt, Gregor hängt an ihrer
+   Oberkante, die Palette an ihrer Unterkante. Dadurch treffen die Bezüge bei
+   jeder Fensterbreite und jeder Textumbruchlänge exakt — ein fester
+   Randabstand hätte sie nur bei 1440 px zur Deckung gebracht und sonst um
+   ein Dutzend Pixel danebengelegt, was schlechter aussieht als ein klarer
+   Versatz. */
+.bs-pair {
+  display: grid; grid-template-columns: repeat(12, 1fr);
+  gap: var(--sp-sm);
+}
+.bs-palette { grid-column: 1 / 6; align-self: end; }
+.bs-gregor  { grid-column: 6 / -1; align-self: start; }
+
+/* Menschen-Zone — läuft über beide Spalten und schließt den Abschnitt ab.
+   Die Champagner-Haarlinie ist dieselbe wie in Timeline und Catering; die
+   volle Champagnerlinie bleibt der Öffnungszeit im Samstagsabschnitt
+   vorbehalten. Keine Karten, keine Rahmen, kein Rollentitel — die Namen
+   heben sich allein über Gewicht und volle Textfarbe ab. */
+/* Die Bildbreite wandert mit der Spalte, statt fest zu stehen: Seit die
+   Menschen-Zone in der linken Spalte sitzt, teilen sich Porträt und Absatz
+   rund 440 px (bei 1024) bis 580 px (ab 1240). Ein festes 180-px-Bild ließ
+   dem Text bei 1024 nur 233 px — 27 Zeichen pro Zeile, also derselbe
+   eingequetschte Block, der auf dem Handy schon einmal zum Stapeln gezwungen
+   hat. Mit dem clamp bleibt der Absatz überall bei mindestens rund 33
+   Zeichen, ohne dass das Porträt auf großen Schirmen schrumpft. */
+.crew {
+  padding-top: 1.5rem;   /* der Zeilenabstand des Rasters trägt den Rest */
+  border-top: 1px solid var(--rule-dark);
+  display: grid;
+  grid-template-columns: clamp(130px, 13vw, 180px) minmax(0, 1fr);
+  gap: clamp(1.2rem, 2.4vw, 2.2rem); align-items: start;
+}
+/* Kein Rahmen, kein Hintergrund, keine runde Maske: dasselbe nackte
+   Bildfenster wie überall auf der Seite — nur kleiner. So bleibt es ein
+   Bild-Text-Paar und wird nicht zum Personenkärtchen.
+
+   Die Werte stehen als benannte Tokens hier und NICHT als style-Attribut im
+   HTML: Eine Inline-Custom-Property schlägt jede Media Query, dadurch griff
+   der mobile Ausschnitt zuvor nicht und das Fenster blieb im 2:3 des
+   Desktops — 10 % der Breite wurden abgeschnitten und das Profil klebte an
+   der linken Kante. Desktop und Mobil laden ohnehin verschiedene Dateien
+   (tyll / tyll-m); das Anzeigefenster übernimmt jeweils exakt deren
+   Verhältnis, damit object-fit nichts mehr wegschneidet. */
+.crew-photo {
+  --tyll-ratio: 2/3;          /* entspricht tyll-*.webp (1900 × 2850) */
+  --tyll-focus-x: 50%;
+  --tyll-focus-y: 50%;
+  width: 100%;
+  --ratio: var(--tyll-ratio);
+  --fx: var(--tyll-focus-x);
+  --fy: var(--tyll-focus-y);
+}
+.crew p { max-width: 52ch; font-size: .95rem; color: var(--body-on-dark); }
+.crew strong, .sam-person strong { color: var(--on-dark); font-weight: 600; }
+
+/* ==========================================================================
+   10 · GALERIE — vier vertikale Spuren, keine Rahmen, keine Captions
+   Die Spuren haben verschiedene Breiten, Höhen und Startpunkte, damit die
+   Sequenz redaktionell und nicht als Grid oder Masonry gelesen wird.
+   ========================================================================== */
+.galerie { background: var(--porcelain); }
+.g-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 2rem; flex-wrap: wrap;
+  padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule-light);
+}
+.g-line {
+  font-family: var(--sans); font-size: var(--t-sub); font-weight: 500;
+  letter-spacing: -.02em; color: var(--text-dark);
+  max-width: none; line-height: 1.3;
+}
+/* Die Spurbreiten folgen der redaktionellen Gewichtung, nicht einem Raster:
+   das schmale Materialband, das schlanke Zwischenmotiv, die Begegnung und
+   zuletzt das breiteste Leitbild als Abschluss der Sequenz. */
+.g-board {
+  display: grid;
+  grid-template-columns: .80fr .95fr 1.05fr 1.20fr;
+  gap: clamp(1rem, 1.8vw, 1.9rem);
+  margin-top: 2.6rem; align-items: start;
+}
+.g-track { display: flex; flex-direction: column; gap: clamp(1rem, 1.8vw, 1.9rem); }
+/* Vier eigene Einsatzhöhen. Bewusst nicht monoton von links nach rechts —
+   eine gleichmäßige Treppe läse sich wieder als Raster. Die Werte sind so
+   gewählt, dass keine Spur mehr als rund 15 % der Boardhöhe leer ausläuft. */
+.g-t1 { margin-top: 0; }
+.g-t2 { margin-top: 11rem; }
+.g-t3 { margin-top: 5.5rem; }
+/* Spur 4 startet jetzt oben: das Kaffeemaschinendetail schliesst die freie
+   Flaeche rechts oben, der Spritzbeutel folgt darunter auf derselben Spur. */
+.g-t4 { margin-top: 2rem; }
+/* Das Detail ist schmaler als seine Spur und rechtsbuendig — dadurch teilt
+   es die rechte Achse mit dem Bild darunter, steht aber nicht mittig wie ein
+   Poster. 70 % von 349 px sind rund 245 px, also knapp 20 % der Boardbreite. */
+.g-coffee { width: 70%; margin-left: auto; }
+
+/* Hochwertige Haptik: 6 px Versatz, dezentes Abdunkeln, Champagnerlinie. */
+.g-board figure { transition: transform .4s ease; }
+.g-board .ph img { transition: filter .4s ease; }
+.g-board .ph::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+  background: var(--champagne); transition: width .4s ease;
+}
+.g-board figure:hover { transform: translateY(-6px); }
+.g-board figure:hover .ph img { filter: brightness(.93); }
+.g-board figure:hover .ph::after { width: 100%; }
+
+/* ==========================================================================
+   11 · CATERING
+   ========================================================================== */
+.catering { background: var(--choc); }
+.cat-head {
+  display: grid; grid-template-columns: 1.4fr .6fr;
+  gap: clamp(2.5rem, 5vw, 5rem); align-items: end;
+}
+.cat-head figure { max-width: 17rem; margin-left: auto; }
+.cat-cols { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; }
+.cat-cols > div { padding: 0 2.2rem; border-left: 1px solid var(--rule-hair); }
+.cat-cols > div:first-child { padding-left: 0; border-left: none; }
+.cat-cols h3 {
+  font-family: var(--sans); font-weight: 500; font-size: 1.15rem;
+  letter-spacing: -.02em;
+  color: var(--on-dark); margin-bottom: .8rem; line-height: 1.25;
+}
+.cat-cols p { font-size: .95rem; color: var(--body-on-dark); max-width: 32ch; }
+.cat-note {
+  margin-top: 3.2rem; padding-top: 1.3rem;
+  border-top: 1px solid var(--rule-hair);
+  font-size: var(--t-label); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--dim-on-dark);
+  display: flex; gap: 1.8rem; flex-wrap: wrap; align-items: center;
+}
+.cat-note a {
+  color: var(--champagne-light); text-decoration: none;
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 44px;   /* Textzeile allein ergäbe nur 29 px Tippfläche */
+}
+.cat-note a:hover { color: var(--on-dark); }
+.cat-note svg { flex: none; }
+
+/* ==========================================================================
+   12 · SAMSTAGSFENSTER — asymmetrisch, aber vollständig kontrolliert
+   ========================================================================== */
+.samstag { background: var(--navy-brand); }
+/* Text und das schmale Kaffeedetail teilen sich die linke Spalte, Claudia
+   trägt als hohes Leitbild die rechte — dadurch bleibt die Asymmetrie
+   unten aufgefangen statt in leerer Fläche auszulaufen. */
+.sam-grid {
+  display: grid; grid-template-columns: 1fr .78fr;
+  /* Zeilenabstand knapp halten: Claudias Vorstellung steht in ihrer eigenen
+     Spalte direkt unter ihrem Bild und soll als Einheit damit gelesen werden,
+     nicht als abgesetzter Block. Die Spalten brauchen dagegen Luft. */
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+  row-gap: 1rem;
+  align-items: start;
+}
+.sam-text { grid-column: 1; grid-row: 1; padding-top: 1rem; }
+.sam-side { grid-column: 1; grid-row: 2; }
+.sam-claudia { grid-column: 2; grid-row: 1 / 3; }
+/* Der emotionale Moment des Abschnitts — deshalb Newsreader. */
+.samstag h2 { max-width: 14ch; }
+/* Die Öffnungszeit ist die wichtigste Auskunft des Abschnitts und bekommt
+   deshalb die einzige volle Champagnerlinie der Seite plus die Medaillon-
+   Marke aus dem Kicker-System — dieselbe Zeichnung, andere Aufgabe. */
+.sam-facts {
+  margin-top: 2rem; padding: 1.4rem 0;
+  border-top: 1px solid var(--champagne);
+  border-bottom: 1px solid var(--rule-dark);
+  font-family: var(--sans); font-size: 1.4rem; font-weight: 500;
+  letter-spacing: -.02em; color: var(--champagne-light);
+}
+.sam-facts::before {
+  content: ""; display: inline-block; width: 11px; height: 11px;
+  margin-right: .75rem; vertical-align: .04em; border-radius: 50%;
+  border: 1px solid var(--champagne);
+  background: radial-gradient(circle, var(--champagne) 0 2.6px, transparent 2.6px);
+}
+.sam-facts span {
+  display: block; font-size: var(--t-label); font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--dim-on-dark); margin-top: .5rem;
+}
+/* Claudia: Tokens statt style-Attribut, damit Desktop und Mobil getrennt
+   steuerbar bleiben. Desktop nutzt den grossen Master (claudia-*), der mobil
+   geladene claudia-m-* ist ein eigener, weiter gefasster 4:5-Ausschnitt. */
+.sam-claudia {
+  margin-top: 2.5rem;
+  --claudia-ratio: 3/5;
+  --claudia-focus-x: 52%;
+  --claudia-focus-y: 50%;
+  --ratio: var(--claudia-ratio);
+  --fx: var(--claudia-focus-x);
+  --fy: var(--claudia-focus-y);
+}
+/* Claudias Vorstellung sitzt in derselben Spalte wie ihr Bild und direkt
+   darunter — dadurch ist die Zuordnung eindeutig, ohne dass das Foto eine
+   sichtbare Bildunterschrift bekommt (Auftraggeber-Vorgabe: keine Captions).
+   Die Champagner-Haarlinie bindet Name und Bild als eine Einheit zusammen. */
+.sam-person {
+  grid-column: 2; grid-row: 3;
+  padding-top: 1.1rem;   /* der Zeilenabstand des Rasters trägt den Rest */
+  border-top: 1px solid var(--rule-dark);
+}
+.sam-person p { font-size: .92rem; line-height: 1.6; color: var(--body-on-dark); }
+/* Das Kaffeedetail sitzt auf derselben linken Achse wie der Text, statt auf
+   einem freien Rechtsversatz zu schweben — dadurch schließt die Spalte
+   unten sauber ab und der Rest der Fläche liest sich als Bundsteg.
+
+   Es hängt an seiner Unterkante, nicht an einem Randabstand: Mit einem festen
+   margin-top endete die linke Spalte bei 1440 px 43 px über Claudias
+   Unterkante und darunter standen 148 px Navy ohne Aufgabe — ein Loch, und
+   dazu ein Beinahe-Treffer, der schlechter aussieht als ein klarer Versatz.
+
+   Gemessen mit align-self: end liegen beide Unterkanten ab 1280 px exakt
+   aufeinander (1280 / 1440 / 1920: je 0 px). Bei 1024 px kehrt sich das
+   Verhältnis um — dort ist das Kaffeedetail selbst das höhere Element und
+   bestimmt die Rasterzeile, es endet 90 px unter Claudia. Das ist kein Loch,
+   sondern ein Ineinandergreifen: Auf dieser Höhe steht rechts Claudias
+   Vorstellung. Ein Loch entstünde nur andersherum, und genau das verhindert
+   die Regel. Derselbe Kunstgriff trägt schon die Backstube. */
+.sam-side { align-self: end; max-width: 16rem; }
+
+/* ==========================================================================
+   13 · STANDORT — tiefblaue Gesamtfläche, Headline immer frei
+   ========================================================================== */
+.standort { background: var(--blue-bright); }
+.st-grid {
+  display: grid; grid-template-columns: 1.35fr .65fr;
+  gap: clamp(2.5rem, 5vw, 5rem); align-items: start;
+}
+.standort h2 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem); max-width: none;
+  letter-spacing: -.04em;
+}
+.st-lede { margin-top: 1.4rem; color: var(--body-on-dark); max-width: 46ch; }
+.st-info {
+  margin-top: 2.8rem; padding-top: 2rem;
+  border-top: 1px solid var(--rule-dark);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; font-size: 1rem; line-height: 1.85;
+}
+.st-info h3 {
+  font-family: var(--sans); font-size: var(--t-label); font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--champagne-light); margin-bottom: .5rem;
+}
+address { font-style: normal; color: var(--body-on-dark); }
+address strong { font-weight: 600; color: var(--on-dark); }
+
+/* Signature 4 — Social-Farbpunkt: die Icons behalten ihre Originalfarben
+   als bewusster moderner Kontrapunkt zur Markenwelt. */
+.social-links { display: flex; flex-direction: column; gap: .4rem; }
+.social-links a {
+  color: var(--on-dark); text-decoration: none; width: fit-content;
+  display: inline-flex; align-items: center; gap: .75rem;
+  font-weight: 500; font-size: .95rem;
+  min-height: 44px; padding-right: .5rem;
+}
+.soc-ic {
+  width: 26px; height: 26px; flex: none; display: block;
+  transition: transform .25s ease;
+}
+.social-links a:hover .soc-ic, .social-links a:focus-visible .soc-ic {
+  transform: translateY(-2px);
+}
+.social-links a:hover, .social-links a:focus-visible { color: var(--champagne-light); }
+
+/* ==========================================================================
+   14 · FOOTER
+   ========================================================================== */
+footer { background: var(--navy-night); color: var(--on-dark); }
+.f-main { padding: 4rem var(--pad) 2.8rem; }
+.f-claim {
+  font-family: var(--serif); font-weight: 360;
+  font-size: var(--t-claim); line-height: 1.2; max-width: 18ch;
+  letter-spacing: -.015em; color: var(--champagne-light);
+}
+.f-grid {
+  display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 3rem;
+  margin-top: 3rem; padding-top: 2.4rem;
+  border-top: 1px solid var(--rule-hair);
+  align-items: start;
+  max-width: var(--container); margin-inline: auto;
+}
+.f-logo img { width: 108px; height: auto; }
+.f-grid h2 {
+  line-height: inherit; max-width: none;
+  font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--champagne-light); margin-bottom: 1rem; font-weight: 600;
+}
+.f-grid ul { list-style: none; font-size: .95rem; line-height: 2.1; color: var(--body-on-dark); }
+/* Inline-Links hätten sonst nur die Höhe des Textkastens — zu klein zum
+   Tippen. Mit Zeilenhöhe und Polsterung kamen sie auf 42 px und blieben
+   damit knapp unter der Mindestgröße; min-height setzt sie sicher auf 44. */
+.f-grid a {
+  color: var(--body-on-dark); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.f-grid a:hover { color: var(--champagne-light); }
+.f-base {
+  border-top: 1px solid var(--rule-hair);
+  padding: 1.2rem var(--pad); font-size: .7rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dim-on-dark);
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   15 · RECHTSTEXTSEITEN
+   ========================================================================== */
+.legal-page {
+  background: var(--porcelain);
+  padding: clamp(4.5rem, 10vh, 7.5rem) var(--pad);
+}
+/* Auf den Rechtstextseiten endet die rechte Navigation auch am unteren
+   Desktop-Breakpoint sicher vor der separat positionierten Sprachwahl. */
+.legal-document .site-nav {
+  gap: clamp(1.25rem, 2vw, 2.2rem);
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  body {
+    --head-logo-w: 70px;
+    --head-rule-len: 1rem;
+    --head-rule-inset: 6px;
+  }
+  .site-head { padding-inline: 1.25rem; }
+  .site-head .site-nav { gap: .8rem; }
+  .site-head .site-nav a {
+    font-size: .68rem;
+    letter-spacing: .08em;
+  }
+  .site-head .lang { right: 1rem; }
+}
+.legal-inner {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+}
+.legal-head {
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--champagne);
+}
+.legal-head h1 {
+  color: var(--navy-brand);
+  font-family: var(--sans);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.legal-intro {
+  margin-top: 1.25rem;
+  color: var(--champagne-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.45;
+}
+.legal-section {
+  padding-block: clamp(2.25rem, 5vw, 3.5rem);
+  border-bottom: 1px solid rgba(154, 110, 48, .28);
+}
+.legal-section h2 {
+  color: var(--navy-brand);
+  font-family: var(--sans);
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.legal-section address,
+.legal-contact {
+  margin-top: 1.35rem;
+  color: var(--text-warm);
+  font-size: var(--t-body);
+  line-height: 1.75;
+}
+.privacy-page .legal-section p,
+.privacy-page .legal-section ul {
+  margin-top: 1.1rem;
+  max-width: 68ch;
+}
+.privacy-page .legal-section ul {
+  padding-left: 1.3rem;
+}
+.privacy-page .legal-section li + li { margin-top: .35rem; }
+.privacy-page .legal-section a {
+  color: var(--blue-brand);
+  text-decoration-color: var(--champagne-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.privacy-page .legal-section a:hover { color: var(--champagne-ink); }
+.privacy-page .legal-section strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+.privacy-page .legal-section h3 {
+  margin-top: 1.6rem;
+  color: var(--navy-brand);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.privacy-page .legal-section address { margin-top: 1.1rem; }
+.privacy-page .legal-note { line-height: 1.65; }
+.privacy-page .legal-head h1 {
+  hyphens: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+  word-break: break-word;
+}
+.legal-name {
+  display: block;
+  margin-bottom: 1.1rem;
+  color: var(--text-dark);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 450;
+  line-height: 1.35;
+}
+.legal-role { margin-bottom: 1.1rem; }
+.legal-contact {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .55rem 1.5rem;
+}
+.legal-contact dt { font-weight: 600; color: var(--text-dark); }
+.legal-contact dd { min-width: 0; }
+.legal-contact a,
+.legal-back {
+  color: var(--blue-brand);
+  text-decoration-color: var(--champagne-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.legal-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.legal-contact a:hover,
+.legal-back:hover { color: var(--champagne-ink); }
+.legal-note {
+  margin-top: 2rem;
+  max-width: 62ch;
+  color: var(--text-secondary);
+  font-size: .95rem;
+}
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 600;
+}
+
+/* ---------- Reveal ----------
+   Der Startzustand ist sichtbar. Nur wenn JavaScript wirklich läuft, setzt
+   die .has-reveals-Klasse den Ausgangszustand auf transparent — sonst wäre die halbe
+   Bildstrecke bei JS-Fehler, in Suchmaschinen-Renderern oder in Screenshot-
+   Tools dauerhaft leer, weil der Observer nie feuert. */
+.has-reveals .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.has-reveals .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .has-reveals .reveal, .has-reveals .reveal.in { opacity: 1; transform: none; transition: none; }
+  .site-nav a::after, .g-board figure, .g-board .ph::after,
+  .g-board .ph img, .soc-ic,
+  .site-head, .logo img, .head-mark, .mb-lines span, .mn-mark { transition: none; }
+  .g-board figure:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ==========================================================================
+   TABLET UND MOBIL — 1023 px abwärts
+
+   Ab hier gilt eine eigene Art Direction, keine gestapelte Desktopseite.
+   Kern ist ein 12-Spalten-Bildraster: Einzelaufnahmen werden zu schmaleren
+   Fenstern mit wechselnder Kante, und dort, wo eine Section zwei Motive
+   besitzt, stehen sie als vertikales Duo nebeneinander statt untereinander.
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .infobar .d-only { display: none; }
+  .infobar .m-only { display: inline; }
+
+  /* Mobil trägt der Header keine Medaillon-Linien — eine halbe, an der
+     Navigation abgeschnittene Linie wäre schlechter als gar keine. */
+  /* ==========================================================================
+     MOBILER MARKENKOPF
+
+     Vorher stand das Logo hart links, die Medaillonlinie fehlte ganz und die
+     Öffnungszeit lief als eigener technischer Streifen darüber — drei
+     unabhängig positionierte Teile statt einer Markenfläche.
+
+     Jetzt: eine durchgehende Navy-Fläche, drei gleich gewichtete Zonen
+     (Sprache · Logo · Menü) in einem 1fr auto 1fr-Raster, damit das Signet
+     exakt auf der Mittelachse steht wie auf dem Desktop. Darunter die
+     Markenzeile mit der Champagner-Medaillonlinie und der Öffnungsangabe.
+     ========================================================================== */
+  .brandhead {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding-top: var(--safe-top);          /* Notch / Dynamic Island */
+    border-bottom: 1px solid var(--rule-hair);
+  }
+  /* Fest statt klebend: So ändert der Höhenwechsel beim Scrollen nichts am
+     Dokumentfluss. Ein schrumpfender sticky Header würde den Inhalt darunter
+     um die Differenz nach oben reißen. */
+  body { padding-top: var(--head-h); }
+  .infobar { display: none; }              /* geht in der Markenzeile auf */
+
+  .site-head {
+    height: var(--mhead-row);
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-bottom: none;
+    transition: height .22s cubic-bezier(.22,.61,.36,1);
+  }
+  .site-head::before, .site-head::after { display: none; }
+  .site-nav { display: none; }
+
+  /* Alle drei Zonen ausdrücklich in Zeile 1: .lang steht im DOM hinter dem
+     Logo, bekommt aber Spalte 1 — ohne grid-row legt die Auto-Platzierung
+     dafür eine zweite Rasterzeile an und der Header bricht um. */
+  /* Die Tippfläche muss 44 × 44 erreichen, das Signet selbst darf das nicht.
+     Im gescrollten Zustand schrumpft das Logo auf 40 × 37 px — als Bild
+     richtig, als Ziel für einen Daumen zu klein. Der Flexkasten legt die
+     Mindestfläche um die Grafik, ohne sie zu vergrößern; in der 60 px hohen
+     Bedienzeile ist dafür Platz. */
+  .logo {
+    margin-inline: 0; grid-column: 2; grid-row: 1; justify-self: center;
+    display: flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px;
+  }
+  .logo img {
+    width: var(--mhead-logo);
+    transition: width .22s cubic-bezier(.22,.61,.36,1);
+  }
+
+  .lang {
+    position: static; transform: none;
+    grid-column: 1; grid-row: 1; justify-self: start;
+  }
+  /* 44 × 44 bleibt die Untergrenze — bei 320 px tragen die drei Zonen
+     nebeneinander ohne Gedränge. */
+  .lang a { min-width: 44px; font-size: .74rem; letter-spacing: .1em; }
+
+  /* ---------- Markenzeile: Medaillonlinie + Öffnungsangabe ----------
+     Die Linie läuft symmetrisch links und rechts vom Champagnerpunkt aus,
+     durchschneidet keinen Text und endet nicht an den Displaykanten. */
+  .head-mark {
+    height: var(--mhead-mark);
+    display: flex; align-items: center; justify-content: center;
+    gap: .6rem; overflow: hidden;
+    transition: height .22s cubic-bezier(.22,.61,.36,1),
+                opacity .18s ease-out;
+  }
+  .hm-rule {
+    flex: 0 1 4.5rem; height: 1px; min-width: 1.2rem;
+    background: linear-gradient(90deg, transparent, var(--rule-light));
+  }
+  .hm-rule:last-child { background: linear-gradient(90deg, var(--rule-light), transparent); }
+  .hm-dot {
+    width: 9px; height: 9px; flex: none; border-radius: 50%;
+    border: 1px solid var(--champagne);
+    background: radial-gradient(circle, var(--champagne) 0 2px, transparent 2px);
+  }
+  .hm-txt {
+    font-size: .6rem; font-weight: 600; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--champagne-light);
+    white-space: nowrap;
+  }
+
+  /* ---------- Zustand B: gescrollt ----------
+     Die Bedienzeile behält ihre Höhe — es bewegen sich nur Markenzeile und
+     Logo. Zwei Bewegungen statt drei lesen sich deutlich ruhiger, und der
+     Header bleibt mit 61 px klar über der Grenze, ab der Menübutton und
+     Sprachwahl gedrängt wirken. */
+  .brandhead.is-scrolled .logo img { width: var(--mhead-logo-sm); }
+  .brandhead.is-scrolled .head-mark { height: 0; opacity: 0; }
+
+  /* Wirbelsäule und Sprungmarken hängen an der kompakten Höhe: Anker sollen
+     nicht unter dem Header landen, aber auch keine große Lücke lassen. */
+  .spine { top: var(--head-h-sm); }
+  section[id] { scroll-margin-top: calc(var(--head-h-sm) + 14px); }
+  .menu-btn, .menu-fallback {
+    grid-column: 3; grid-row: 1; justify-self: end;
+    display: flex; align-items: center; justify-content: flex-end; gap: .6rem;
+    background: none; border: none; cursor: pointer;
+    font-family: var(--sans); font-size: var(--t-nav); font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark);
+    min-width: 44px; min-height: 44px;
+  }
+
+  /* ---------- Hero: Fassade zuerst, aber nicht bildschirmfüllend ----------
+     6:7 statt 4:5 nimmt rund 55 svh statt 60 — der Schriftzug und die obere
+     Fensterreihe bleiben im Ausschnitt, die Headline ist schneller erreicht. */
+  .hero {
+    grid-template-columns: 1fr; gap: 0;
+    padding: 0 0 var(--sp-section);
+  }
+  .hero-copy { order: 2; max-width: none; padding: var(--sp-lg) var(--pad) 0; }
+  .hero-shot { order: 1; }
+  /* Das feste 6:7 rechnet sich nur aus der Breite. Auf kurzen Geräten
+     (320 × 568) ergab das 64 svh — die Fassade blockierte fast den ganzen
+     Bildschirm. Die Deckelung greift erst dort und beschneidet über
+     object-fit sanft die Höhe; der Schriftzug bleibt durch die 40-%-Achse
+     im Ausschnitt. */
+  .hero-shot img {
+    aspect-ratio: 6 / 7; object-position: 50% 40%;
+    max-height: 57svh;
+  }
+  .hero-sub { margin-top: var(--sp-md); max-width: 36ch; }
+  .hero-meta { gap: 1rem; row-gap: .5rem; font-size: .64rem; letter-spacing: .14em; }
+
+  .geschichte .inner, .pat-grid, .backstube .inner, .cat-head, .st-grid {
+    grid-template-columns: 1fr;
+  }
+  /* Der Desktop stellt Text, Bildspur und Menschen-Zone über explizite
+     Rasterplätze zu einem zweispaltigen Satz zusammen. Unterhalb von 1024 px
+     gibt es nur eine Spalte — die Plätze müssen deshalb zurückgenommen
+     werden, sonst legt der Browser für `grid-column: 2` eine zweite,
+     implizite Spalte an und die Bilder rutschen aus dem Satzspiegel. */
+  .backstube .inner { align-items: start; }
+  .backstube .text-col,
+  .backstube .bs-pair,
+  .backstube .crew { grid-column: auto; grid-row: auto; align-self: auto; }
+
+  /* ---------- Einzelbilder: Fenster mit eigener Breite und Kante ----------
+     Vier verschiedene Breiten, abwechselnd links und rechts angeschlagen.
+     Kein Bild läuft mehr über die volle Spaltenbreite. */
+  .geschichte figure  { width: 66%; max-width: 22rem; margin-left: 0; }
+  .pat-lead           { width: 68%; max-width: 22rem; margin-left: auto; order: 2; }
+  .cat-head figure    { width: 58%; max-width: 19rem; margin-left: 0; }
+  .st-photo           { width: 62%; max-width: 21rem; margin-left: auto; margin-top: var(--sp-lg); }
+
+  /* Die Pâtisserie-Section eröffnet mobil mit Kicker und Headline, das
+     Produktbild folgt als Beleg — nicht umgekehrt. */
+  .pat-grid { gap: var(--sp-lg); }
+  .pat-side { order: 1; }
+
+  .chrono li { grid-template-columns: 1fr; gap: .3rem; padding: 1.05rem 0; }
+  .chrono ol { margin-top: var(--sp-lg); }
+
+  /* ---------- Backstube: vertikales Duo, Mensch führt ----------
+     Gregor bekommt die breitere Spalte und ein eigenes, weiter gefasstes
+     Derivat (gregor-m, 3:4): Auf dem Handy muss die Kappe Luft behalten und
+     das Gesicht groß genug bleiben, ohne dass daraus ein Zoom wird. Die
+     Palette steht schmaler, gedrungener (4:5) und tiefer daneben — mit
+     eigenem Ausschnitt (palette-m), der eng auf Hand, Blatt und Teig sitzt
+     statt auf der leeren Formwand. Zwei verschiedene Breiten, zwei
+     verschiedene Höhen, ein gemeinsamer Vorgang.
+
+     Die Unterkanten-Aufhängung des Desktops wird hier zurückgenommen: In der
+     schmalen Spalte ist die Palette so viel kleiner, dass sie unten angeschlagen
+     zwangsläufig auf Gregors Unterkante fluchten würde — genau das Poster-Paar,
+     das der Abschnitt vermeiden soll. Mobil hängt sie deshalb oben und setzt
+     versetzt tiefer ein. */
+  .bs-pair { align-items: start; }
+  .bs-palette {
+    grid-column: 1 / 6; align-self: start; margin-top: 3.4rem;
+    --palette-ratio: 4/5;                 /* palette-m-*.webp — 2100 × 2625 */
+  }
+  .bs-gregor {
+    grid-column: 6 / -1; align-self: start;
+    --gregor-ratio: 3/4;                  /* gregor-m-*.webp  — 2670 × 3560 */
+  }
+
+  /* ---------- Galerie: Duo · Leitbild · umgekehrtes Duo ----------
+     Ein 12-Spalten-Raster erlaubt echte 42/58- und 58/42-Teilungen; die
+     beiden Duos sind dadurch nicht spiegelgleich, sondern gegenläufig. */
+  .g-board {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--sp-sm);
+    margin-top: var(--sp-lg);
+  }
+  .g-track { display: contents; }
+
+  /* Die Motivfolge wechselt jetzt bewusst die Gattung, statt zweimal
+     hintereinander Material zu zeigen: vorher standen Mandelblättchen und
+     Kupferkessel als zwei braun-orange Texturen nebeneinander in Reihe 1.
+     Neu: Material + Produkt · Menschen · Handwerk + Material.
+
+     Reihe 1 — Muster B (breit links, schmal rechts): der Kupferkessel braucht
+     Breite, sonst zerfallen Stäbe und Masse zu einer Textur ohne Motiv; die
+     Kirschfüllung setzt daneben einen roten Produktakzent. */
+  .g-copper   { grid-column: 1 / 8;  grid-row: 1; --ratio: 3/5; --fx: 56%; }
+  .g-cherries { grid-column: 8 / -1; grid-row: 1; --ratio: 3/4; --fy: 45%; margin-top: 2.2rem; }
+  /* Reihe 2 — Leitbild mit Detail (Muster C): die Begegnung am Fenster trägt
+     die Reihe, das Kaffeemaschinendetail steht schmal daneben und setzt
+     tiefer ein. Damit bekommt auch die mittlere Reihe ein Paar, ohne dem
+     Leitbild seine Wirkung zu nehmen. */
+  .g-coffee   {
+    grid-column: 1 / 5; grid-row: 2;
+    --ratio: 1/2;                      /* entspricht coffee-m-*.webp */
+    margin-top: calc(var(--sp-lg) + 3.2rem);
+    /* Die Desktop-Regel (70 % Breite, rechtsbündig) gilt hier nicht: mobil
+       trägt das Detail seine ganze Spalte, sonst schrumpft es auf 74 px. */
+    width: 100%; margin-left: 0;
+  }
+  .g-team     {
+    grid-column: 5 / -1; grid-row: 2;
+    margin-top: var(--sp-lg); max-width: 26rem; margin-left: auto;
+  }
+  .g-team { --ratio: 4/5; --fy: 32%; }
+  /* Reihe 3 — Muster A und damit gegenläufig zu Reihe 1: schmale Spalte links.
+     Handwerk (Spritzbeutel) trifft auf Material (Mandeln). */
+  .g-piping   { grid-column: 1 / 6;  grid-row: 3; --ratio: 4/7; margin-top: var(--sp-lg); }
+  .g-almonds  { grid-column: 6 / -1; grid-row: 3; --ratio: 5/8; margin-top: calc(var(--sp-lg) + 2.4rem); }
+
+  /* Mobil steht das Porträt über dem Text statt daneben. Nebeneinander blieben
+     bei 390 px nur 200 px für den Absatz — rund 24 Zeichen pro Zeile, also
+     genau der eingequetschte Textblock, den es zu vermeiden gilt. Gestapelt
+     bekommt der Text die volle Achse (~40 Zeichen) und das Bild darf ein
+     richtiges Hochformat sein statt eines Ausschnitts davon. */
+  .crew {
+    grid-template-columns: 1fr;
+    row-gap: var(--sp-md);
+    padding-top: var(--sp-md);
+  }
+  .crew-photo {
+    --tyll-ratio: 4/5;        /* entspricht tyll-m-*.webp (2000 × 2500) */
+    --tyll-focus-y: 50%;
+    width: 56%; max-width: 15rem;
+  }
+  .crew p { max-width: none; font-size: .95rem; line-height: 1.62; }
+
+  .cat-cols { grid-template-columns: 1fr; margin-top: var(--sp-lg); }
+  .cat-cols > div { padding: 1.5rem 0; border-left: none; border-top: 1px solid var(--rule-hair); }
+  .cat-cols > div:first-child { border-top: none; padding-top: 0; }
+
+  /* ---------- Samstag: Claudia führt, das Kaffeedetail antwortet ----------
+     Statt eines 68-svh-Vollbreitenbildes ein Duo (Muster C): Claudia breiter
+     und höher, die Espressomaschine schmal und tiefer eingesetzt. */
+  .sam-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--sp-sm); align-items: start;
+  }
+  .sam-text    { grid-column: 1 / -1; grid-row: 1; padding-top: 0; }
+  /* Beide Motive laden mobil ihren eigenen Ausschnitt (claudia-m, barista-m).
+     Das Anzeigefenster übernimmt exakt dessen Seitenverhältnis, damit
+     object-fit nichts mehr wegschneidet, was der Crop bewusst behalten hat.
+     Claudia steht jetzt im ruhigeren 4:5 statt im schmalen 3:5 — Kopf,
+     Oberkörper und Fenstersituation zusammen statt einer engen
+     Gesichtsaufnahme. Weil 4:5 breiter baut, bekommt sie eine Spalte mehr. */
+  .sam-claudia {
+    grid-column: 1 / 9; grid-row: 2;
+    margin-top: var(--sp-lg);
+    --claudia-ratio: 4/5; --claudia-focus-x: 50%; --claudia-focus-y: 50%;
+  }
+  .sam-side    {
+    grid-column: 9 / -1; grid-row: 2; max-width: none;
+    /* Die Unterkanten-Aufhängung des Desktops wird hier zurückgenommen: In
+       der schmalen Spalte würde das Kaffeedetail sonst auf Claudias Unter-
+       kante fluchten und die beiden zum Posterpaar machen. Mobil hängt es
+       oben und setzt versetzt tiefer ein — dieselbe Entscheidung wie bei
+       Palette und Gregor in der Backstube. */
+    align-self: start;
+    margin: calc(var(--sp-lg) + 3.4rem) 0 0 0;
+    /* mobil liegt der eigene Ausschnitt barista-m (3:5) vor — das Fenster
+       übernimmt ihn unverändert, damit nichts nachbeschnitten wird */
+    --ratio: 3/5; --fx: 50%;
+  }
+  /* Mobil läuft Claudias Vorstellung über die volle Breite direkt unter dem
+     Bildpaar — Name und Gesicht bleiben in einem Blickfeld. */
+  .sam-person {
+    grid-column: 1 / -1; grid-row: 3;
+    margin-top: var(--sp-md); padding-top: var(--sp-md);
+  }
+
+  .st-info { grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-top: var(--sp-lg); }
+
+  .f-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .f-logo { grid-column: 1 / -1; }
+  .f-logo img { width: 92px; }
+}
+
+/* ==========================================================================
+   TABLET — 640 bis 1023 px
+
+   Die Bildspalten sind prozentual definiert, die Bildschirmhöhe wächst aber
+   nicht mit: bei 768 px Breite wurde aus demselben 3:5-Fenster plötzlich ein
+   66-svh-Block. Deshalb bekommen die drei Duo-Container hier eine Obergrenze,
+   die das höchste Fenster (3:5 in der breiten Spalte) bei rund 50 svh hält,
+   und der Hero wechselt ins Querformat, das zu einem breiten Gerät passt.
+   ========================================================================== */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-shot img { aspect-ratio: 16 / 10; object-position: 50% 46%; max-height: none; }
+  .g-board, .sam-grid { max-width: 35rem; }
+  .st-info { max-width: 35rem; }
+
+  /* Die Backstube braucht auf Tablet ein eigenes, weiteres Maß.
+     Mit den 35 rem der Galerie hatte der Abschnitt drei verschiedene rechte
+     Kanten: Bildspur 599 px, Fließtext 673 px, Menschen-Zone 737 px. Die
+     Bildspur war damit die schmalste — und ausgerechnet das strukturelle
+     Element wirkte eingerückt gegenüber dem Inhalt, zu dem es gehört.
+
+     Die Kappung ganz zu entfernen wäre der falsche Schluss gewesen: Sie
+     leistet am oberen Ende der Spanne echte Arbeit. Ohne sie wäre Gregor bei
+     1023 px 539 px breit und bei 1024 px — eine Pixelbreite weiter, wo der
+     Abschnitt zweispaltig wird — nur noch 251 px; ein Sprung auf das
+     Doppelte. Tylls Absatz liefe bei 1023 px zudem auf 681 px, rund 90
+     Zeichen pro Zeile.
+
+     Deshalb bleibt die Kappung, wird aber auf 40 rem geöffnet und gilt jetzt
+     für Bildspur UND Menschen-Zone gemeinsam. 40 rem ist kein runder Wert,
+     sondern der des Fließtextes: Dessen 56ch messen hier rund 634 px. Damit
+     enden Bilder, Trennlinie, Tylls Absatz und der Fließtext auf 673–679 px
+     — praktisch eine Kante über den gesamten Bereich 640–1023 px. */
+  .bs-pair, .crew { max-width: 40rem; }
+
+  /* Auf Tablet ist genug Breite für das Bild-Text-Duo: der Absatz bekommt
+     rund 390 px statt der 200 px, an denen die Anordnung auf dem Handy
+     gescheitert ist. Deshalb hier nebeneinander statt gestapelt. */
+  .crew { grid-template-columns: 220px 1fr; column-gap: 2rem; align-items: start; }
+  .crew-photo { width: 100%; max-width: none; --tyll-ratio: 4/5; }
+}
+
+/* ==========================================================================
+   MOBIL — 639 px abwärts
+   Eigene Typo-Kalibrierung: die Displaygrößen sind hier nicht verkleinerte
+   Desktopwerte, sondern für Zeilenumbruch und Daumendistanz gerechnet.
+   ========================================================================== */
+@media (max-width: 639px) {
+  :root {
+    --section-pad: var(--sp-section);
+    --t-hero:      clamp(2.6rem, 11.4vw, 3.5rem);
+    --t-hero-ser:  clamp(2.35rem, 10.2vw, 3.15rem);
+    --t-display:   clamp(2rem, 8.2vw, 2.6rem);
+    --t-serif-dsp: clamp(2.05rem, 8.4vw, 2.65rem);
+    --t-intro:     clamp(1.3rem, 5.6vw, 1.55rem);
+    --t-year:      clamp(1.85rem, 7.4vw, 2.3rem);
+    --t-body-lg:   clamp(1.2rem, 5vw, 1.4rem);
+    --t-sub:       clamp(1.25rem, 5.2vw, 1.45rem);
+    --t-claim:     clamp(1.75rem, 7.6vw, 2.2rem);
+    --t-label:     .72rem;
+  }
+
+  .infobar { font-size: .58rem; letter-spacing: .14em; }
+  /* Weniger gesperrt als auf Desktop — bei 11 px liest sich .2em als Lücke. */
+  .kicker { letter-spacing: .15em; margin-bottom: 1.1rem; gap: .65rem; }
+
+  h1 { margin-top: 1.2rem; line-height: 1.03; }
+  .hero-sub { font-size: 1.0625rem; }
+  h2 { max-width: 17ch; }
+  .body, .st-lede, .chrono p, .cat-cols p { text-wrap: pretty; }
+  .body { margin-top: var(--sp-md); }
+  .intro h2 { max-width: 24ch; line-height: 1.4; }
+  .intro .lede { margin-top: var(--sp-md); max-width: 38ch; }
+
+  .backstube .inner { gap: var(--sp-lg); }
+  .st-info { grid-template-columns: 1fr; gap: 1.6rem; }
+  .f-grid { grid-template-columns: 1fr; }
+  .f-base { font-size: .62rem; }
+  .legal-page { padding-block: var(--sp-section); }
+  .legal-contact { grid-template-columns: 1fr; gap: .15rem; }
+  .legal-contact dd + dt { margin-top: .7rem; }
+  .legal-contact a { margin-left: -.25rem; padding-inline: .25rem; }
+  .privacy-page .legal-head h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .sam-facts { font-size: 1.3rem; }
+  section { padding-block: var(--sp-section); }
+  .intro { padding-block: var(--sp-section); }
+}
