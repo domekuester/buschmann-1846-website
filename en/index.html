@@ -28,7 +28,7 @@
 
   <link rel="preload" href="../assets/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/main.css?v=48">
+  <link rel="stylesheet" href="../assets/css/main.css?v=71">
 
   <script type="application/ld+json">
   {
@@ -59,7 +59,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -75,7 +75,7 @@
       <a href="#patisserie">Patisserie</a>
     </nav>
     <a class="logo" href="#top" aria-label="Buschmann 1846 – back to top">
-      <img src="../assets/img/logo-mark.png" alt="Buschmann 1846 – Patisserie Catering" width="374" height="346">
+      <img src="../assets/img/logo.png" alt="Buschmann 1846 – Patisserie Catering" width="374" height="346">
     </a>
     <nav class="site-nav right" aria-label="Main navigation, right">
       <a href="#catering">Catering</a>
@@ -95,10 +95,10 @@
   <!-- Markenzeile: traegt mobil die Medaillonlinie aus dem Desktop-Header
        und die einzige Oeffnungsangabe. Sie klappt beim Scrollen weg. -->
   <p class="head-mark">
-    <span class="hm-rule" aria-hidden="true"></span>
-    <span class="hm-dot" aria-hidden="true"></span>
+
+
     <span class="hm-txt">Saturdays 12 noon–5 pm</span>
-    <span class="hm-rule" aria-hidden="true"></span>
+
   </p>
 </div>
 
@@ -107,7 +107,7 @@
     <span class="mb-word">Close</span>
     <span class="mb-lines is-x" aria-hidden="true"><span></span><span></span></span>
   </button>
-  <img class="m-sign" src="../assets/img/logo-mark.png" alt="" width="374" height="346" aria-hidden="true">
+  <img class="m-sign" src="../assets/img/logo.png" alt="" width="374" height="346" aria-hidden="true">
   <nav aria-label="Mobile menu">
     <a href="#history"><span class="mn-mark" aria-hidden="true"></span>History</a>
     <a href="#patisserie"><span class="mn-mark" aria-hidden="true"></span>Patisserie</a>
@@ -124,331 +124,288 @@
   </div>
 </div>
 
-<div class="spine" aria-hidden="true"></div>
-
 <main id="main">
   <!-- ================= HERO ================= -->
   <section class="hero" id="top" aria-label="Buschmann 1846 – Düsseldorf patisserie since 1846">
-    <div class="hero-copy">
+    <div class="hero-heading">
       <p class="hero-eyebrow">Düsseldorf Old Town</p>
-      <h1>Düsseldorf patisserie.<span class="since">Since 1846.</span></h1>
-      <p class="hero-sub">Baked for cafés, restaurants and catering — and on Saturdays for anyone who stops by.</p>
-      <div class="hero-meta">
-        <span>Akademiestraße 8</span>
-        <span>Saturdays 12 noon–5 pm</span>
-      </div>
+      <h1>
+        <img class="hero-wordmark" src="../assets/img/schriftzug.svg" alt="Buschmann" width="227" height="57">
+        <span class="hero-descriptor">Patisserie. <span class="since">Since 1846.</span></span>
+      </h1>
     </div>
-    <!-- Façade at its native 3:2 — fully visible, nothing laid over it. -->
     <figure class="hero-shot">
-      <picture>
-        <source media="(max-width: 639px)" type="image/webp"
-                srcset="../assets/img/hero-mobile-750.webp 750w, ../assets/img/hero-mobile-1400.webp 1400w"
-                sizes="100vw">
-        <source media="(max-width: 639px)" type="image/jpeg"
-                srcset="../assets/img/hero-mobile-750.jpg 750w, ../assets/img/hero-mobile-1400.jpg 1400w"
-                sizes="100vw">
-        <source type="image/webp"
-                srcset="../assets/img/hero-1200.webp 1200w, ../assets/img/hero-2000.webp 2000w"
-                sizes="(max-width: 1023px) 100vw, 66vw">
-        <img src="../assets/img/hero-1200.jpg"
-             srcset="../assets/img/hero-1200.jpg 1200w, ../assets/img/hero-2000.jpg 2000w"
-             sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="802" fetchpriority="high"
-             alt="Historic façade lettered „Bäckerei von Aug. Buschmann“ in Akademiestraße, Düsseldorf, with guests seated under parasols">
-      </picture>
+      <div class="opener-fotos">
+        <picture>
+          <source type="image/webp" srcset="../assets/img/gregor-800.webp 800w, ../assets/img/gregor-1400.webp 1400w" sizes="(max-width: 739px) 36vw, (max-width: 1100px) 30vw, 320px">
+          <img src="../assets/img/gregor-800.jpg" srcset="../assets/img/gregor-800.jpg 800w, ../assets/img/gregor-1400.jpg 1400w" sizes="(max-width: 739px) 36vw, (max-width: 1100px) 30vw, 320px" width="800" height="1200" fetchpriority="high"
+              alt="Gregor Buschmann tilts a mixing bowl, pouring the pale mixture into the large bowl below.">
+        </picture>
+        <picture>
+          <source type="image/webp" srcset="../assets/img/hero-1200.webp 1200w, ../assets/img/hero-2000.webp 2000w" sizes="(max-width: 739px) 57vw, (max-width: 1100px) 63vw, 706px">
+          <img src="../assets/img/hero-1200.jpg" srcset="../assets/img/hero-1200.jpg 1200w, ../assets/img/hero-2000.jpg 2000w" sizes="(max-width: 739px) 57vw, (max-width: 1100px) 63vw, 706px" width="1200" height="802" loading="eager" alt="The façade in Akademiestraße with its historic lettering and tables outside the window">
+        </picture>
+      </div>
+      <figcaption><span>Gregor Buschmann in the bakery</span><a href="#location">Akademiestraße 8 <span aria-hidden="true">↓</span></a></figcaption>
     </figure>
+    <div class="hero-details">
+      <p class="hero-sub">Gregor and Tyll bake for the city’s cafés here on Akademiestraße. Come by on a Saturday and you can pick out a slice for yourself.</p>
+      <nav class="hero-meta" aria-label="Visits and catering">
+        <a class="visit-link" href="#saturday">Visit on Saturday <span aria-hidden="true">↓</span></a>
+        <a href="#catering">Catering <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
   </section>
 
-  <!-- ================= WHAT THIS IS (text only, no kicker) ================= -->
-  <section class="intro" id="intro" aria-labelledby="intro-h">
-    <div class="inner reveal">
-      <h2 id="intro-h"><strong>Buschmann 1846</strong> is a bakery kitchen in Düsseldorf’s Old Town.</h2>
-      <p class="lede">Cakes, tarts and patisserie are made here — for cafés and restaurants, for companies and for private celebrations.</p>
+  <!-- ================= PATISSERIE ================= -->
+  <section class="patisserie" id="patisserie" aria-labelledby="patisserie-h">
+    <div class="inner" id="intro">
+      <div class="pat-grid">
+        <h2 class="pat-label" id="patisserie-h">From the pastry kitchen</h2>
+        <figure class="pat-lead">
+          <span class="ph">
+            <picture>
+              <source type="image/webp" srcset="../assets/img/streuselkuchen-600.webp 600w, ../assets/img/streuselkuchen-1100.webp 1100w" sizes="(max-width: 739px) 92vw, (max-width: 1199px) 65vw, 640px">
+              <img src="../assets/img/streuselkuchen-600.jpg" srcset="../assets/img/streuselkuchen-600.jpg 600w, ../assets/img/streuselkuchen-1100.jpg 1100w" sizes="(max-width: 739px) 92vw, (max-width: 1199px) 65vw, 640px" width="600" height="480" loading="lazy" alt="A slice of cherry crumble cake on a floral plate.">
+            </picture>
+          </span>
+          <figcaption><span>A slice of cherry crumble cake</span> <a class="pastry-season-link" href="#christmas-baking">From the Christmas bakery <span aria-hidden="true">↓</span></a></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ================= HISTORY ================= -->
   <section class="geschichte" id="history" aria-labelledby="history-h">
     <div class="inner">
-      <div class="reveal">
-        <p class="kicker"><span class="k-mark" aria-hidden="true"></span>History</p>
-        <h2 id="history-h">It all began in Akademiestraße in 1846.</h2>
-        <p class="body">August Buschmann opened his bakery here — the same rooms where the baking happens again today. Six generations carried the business through two world wars, at times with around 120 staff and five locations across Düsseldorf.</p>
-        <p class="body">Gregor August Buschmann, a direct descendant of the founder, grew up in the Old Town and, as a pupil at the Maxschule, often picked up a pastry from the bakery on his way home. After years as a chef, sous-chef and pâtissier in Düsseldorf and Switzerland, he has been back since January 2021, working where it all started in 1846.</p>
+      <div>
+        <p class="chapter-label">Family history</p>
+        <h2 id="history-h">A pastry after school.</h2>
+        <p class="history-lead">On his way home from the Maxschule, Gregor August Buschmann often stopped at the family bakery for a pastry before lunch.</p>
+        <p class="body">Even before the Second World War, the family baked here for their two shops in the Old Town, one on Berger Straße and the other on Flinger Straße.</p>
+        <p class="body">Gregor worked in restaurant kitchens in Düsseldorf and as a pastry chef in Switzerland. His uncle had stopped baking a few years earlier. The two of them spent three months talking about whether Gregor should take over the bakery.</p>
       </div>
-      <!-- Rego mixing machine: body and bowl share one window. -->
-      <figure class="gesch-photo reveal">
+      <figure class="gesch-photo">
         <span class="ph">
           <picture>
-            <source type="image/webp" srcset="../assets/img/machine-800.webp 800w, ../assets/img/machine-1200.webp 1200w" sizes="(max-width: 639px) 66vw, (max-width: 1023px) 92vw, 384px">
-            <img src="../assets/img/machine-800.jpg" srcset="../assets/img/machine-800.jpg 800w, ../assets/img/machine-1200.jpg 1200w" sizes="(max-width: 639px) 66vw, (max-width: 1023px) 92vw, 384px" width="800" height="1198" loading="lazy" alt="Historic cream-coloured Rego mixing machine with a whisk and a pale mixture in the bowl">
+            <source type="image/webp" srcset="../assets/img/machine-560.webp 560w, ../assets/img/machine-800.webp 800w, ../assets/img/machine-1200.webp 1200w" sizes="(max-width: 739px) 82vw, (max-width: 1199px) 36vw, 420px">
+            <img src="../assets/img/machine-800.jpg" srcset="../assets/img/machine-560.jpg 560w, ../assets/img/machine-800.jpg 800w, ../assets/img/machine-1200.jpg 1200w" sizes="(max-width: 739px) 82vw, (max-width: 1199px) 36vw, 420px" width="800" height="1198" loading="lazy" alt="Historic cream-coloured Rego mixing machine with a whisk and a pale mixture in the bowl">
           </picture>
         </span>
+        <figcaption>The REGO mixer in the bakery.</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- ================= TIMELINE ================= -->
-  <section class="chrono on-dark" id="timeline" aria-labelledby="chrono-h">
+  <section class="chrono" id="timeline" aria-labelledby="chrono-h">
     <div class="inner">
-      <h2 class="serif" id="chrono-h">Six generations.</h2>
+      <h2 id="chrono-h">Six generations.</h2>
       <ol>
-        <li class="reveal"><span class="year">1846</span><p>August Buschmann founds the bakery in Akademiestraße.</p></li>
-        <li class="reveal"><span class="year">1950</span><p>The café in Flinger Straße reopens after the war.</p></li>
-        <li class="reveal"><span class="year">1970s</span><p>At times, around 120 people work for Buschmann.</p></li>
-        <li class="reveal"><span class="year">1980s</span><p>By the middle of the decade, the company runs five locations in Düsseldorf.</p></li>
-        <li class="reveal"><span class="year">2021</span><p>Gregor Buschmann takes up the work in the historic bakery again.</p></li>
-        <li class="reveal"><span class="year">Today</span><p>The baking happens in Akademiestraße again — in the same rooms as in 1846.</p></li>
+        <li><span class="year">1846</span><p>The Buschmann family starts its bakery at Akademiestraße 8.</p></li>
+        <li><span class="year">1950</span><p>In October the family opens a café on Flinger Straße with room for 160 guests.</p></li>
+        <li><span class="year">1970s</span><p>At times, around 120 people work at Buschmann.</p></li>
+        <li><span class="year">1980s</span><p>By the mid-eighties the family has five shops in Düsseldorf, two of them in the Old Town.</p></li>
+        <li><span class="year">2021</span><p>In January, Gregor August Buschmann reopens the family bakery.</p></li>
+        <li><span class="year">Today</span><p>Gregor, Tyll and Claudia now run the bakery together.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- ================= PATISSERIE ================= -->
-  <section class="patisserie" id="patisserie" aria-labelledby="patisserie-h">
-    <div class="inner">
-      <div class="pat-grid">
-        <!-- Slice and porcelain plate centred in the portrait window. -->
-        <figure class="pat-lead reveal">
-          <span class="ph">
-            <picture>
-              <source type="image/webp" srcset="../assets/img/cake-800.webp 800w, ../assets/img/cake-1200.webp 1200w" sizes="(max-width: 639px) 68vw, (max-width: 1023px) 92vw, 340px">
-              <img src="../assets/img/cake-800.jpg" srcset="../assets/img/cake-800.jpg 800w, ../assets/img/cake-1200.jpg 1200w" sizes="(max-width: 639px) 68vw, (max-width: 1023px) 92vw, 340px" width="800" height="1000" loading="lazy" alt="Lemon cheesecake with a pale lemon glaze on a green and gold historic porcelain plate">
-            </picture>
-          </span>
-        </figure>
-        <div class="pat-side reveal">
-          <p class="kicker"><span class="k-mark" aria-hidden="true"></span>Patisserie</p>
-          <h2 id="patisserie-h">Cakes, tarts, patisserie.</h2>
-          <p class="body body-lg">What a bakery with more than a hundred and seventy years of practice makes: lemon cheesecake with lemon glaze, cakes with a cherry filling, cream whipped in a copper bowl. It is served on old porcelain — some of it has been in the house longer than most of the recipes.</p>
-          <blockquote>“Eat more cream cake!”<cite>Gregor Buschmann · <a href="https://shop.thedorf.de/products/the-mag-no-5" target="_blank" rel="noopener noreferrer">Buschmann in THE DORF – THE MAG No. 5</a></cite></blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= BAKERY (brand blue) ================= -->
-  <section class="backstube on-dark" id="bakery" aria-labelledby="backstube-h">
+  <section class="backstube" id="bakery" aria-labelledby="backstube-h">
     <div class="inner">
       <div class="text-col">
-        <p class="kicker"><span class="k-mark" aria-hidden="true"></span>The bakery</p>
-        <h2 id="backstube-h">Mixed, poured, spread, baked.</h2>
-        <p class="body">Machines that have done their work for decades, and the steps nobody hands to a machine. Plenty of it could be quicker — but not better.</p>
+        <p class="chapter-label">The bakery</p>
+        <h2 id="backstube-h">Tyll and Gregor.</h2>
+        <p class="body">Tyll weighs each ingredient carefully, always with a smile. Meanwhile, Gregor is cooking the cherries for the filling.</p>
       </div>
-      <div class="bs-pair">
-        <!-- The process: hand, palette knife, dough and tin readable together.
-             Narrower and shorter than Gregor — deliberately not a twin.
-             Mobile gets its own tighter crop (palette-m). -->
-        <figure class="bs-palette reveal">
+      <figure class="bs-pair">
+        <div class="bs-tyll">
           <span class="ph">
             <picture>
-              <source media="(max-width: 1023px)" type="image/webp" srcset="../assets/img/palette-m-400.webp 400w, ../assets/img/palette-m-800.webp 800w" sizes="(max-width: 639px) 40vw, 260px">
-              <source media="(max-width: 1023px)" type="image/jpeg" srcset="../assets/img/palette-m-400.jpg 400w, ../assets/img/palette-m-800.jpg 800w" sizes="(max-width: 639px) 40vw, 260px">
-              <source type="image/webp" srcset="../assets/img/palette-600.webp 600w, ../assets/img/palette-1200.webp 1200w" sizes="235px">
-              <img src="../assets/img/palette-600.jpg" srcset="../assets/img/palette-600.jpg 600w, ../assets/img/palette-1200.jpg 1200w" sizes="(max-width: 639px) 40vw, (max-width: 1023px) 260px, 235px" width="600" height="750" loading="lazy" decoding="async" alt="A hand spreading dough into a baking tin with a palette knife">
+              <source type="image/webp" srcset="../assets/img/tyll-kessel-560.webp 560w, ../assets/img/tyll-kessel-1000.webp 1000w" sizes="(max-width: 739px) 57vw, (max-width: 1360px) 31vw, 405px">
+              <img src="../assets/img/tyll-kessel-560.jpg" srcset="../assets/img/tyll-kessel-560.jpg 560w, ../assets/img/tyll-kessel-1000.jpg 1000w" sizes="(max-width: 739px) 57vw, (max-width: 1360px) 31vw, 405px" width="560" height="700" loading="lazy" decoding="async" alt="Tyll Schulte adds an ingredient to a large mixing bowl on the scales">
             </picture>
           </span>
-        </figure>
-        <!-- The person behind it: lead image of the section, larger and set
-             lower than the hand move. Mobile is framed wider (gregor-m) so
-             the cap keeps its air. -->
-        <figure class="bs-gregor reveal">
-          <span class="ph">
-            <picture>
-              <source media="(max-width: 1023px)" type="image/webp" srcset="../assets/img/gregor-m-500.webp 500w, ../assets/img/gregor-m-1000.webp 1000w" sizes="(max-width: 639px) 57vw, 368px">
-              <source media="(max-width: 1023px)" type="image/jpeg" srcset="../assets/img/gregor-m-500.jpg 500w, ../assets/img/gregor-m-1000.jpg 1000w" sizes="(max-width: 639px) 57vw, 368px">
-              <source type="image/webp" srcset="../assets/img/gregor-800.webp 800w, ../assets/img/gregor-1400.webp 1400w" sizes="333px">
-              <img src="../assets/img/gregor-800.jpg" srcset="../assets/img/gregor-800.jpg 800w, ../assets/img/gregor-1400.jpg 1400w" sizes="(max-width: 639px) 57vw, (max-width: 1023px) 368px, 333px" width="800" height="1200" loading="lazy" decoding="async" alt="Gregor Buschmann pouring a pale mixture from a pot into a large bowl">
-            </picture>
-          </span>
-        </figure>
-      </div>
-      <!-- People zone: short paragraphs under the image row, joined by a fine
-           champagne rule. Deliberately no cards, no portrait frames, no job
-           titles — the names carry themselves through weight and colour,
-           the work tells the rest. -->
-      <!-- Tyll Schulte sits here because he shares the work with Gregor: image
-           and text form a pair, not a staff card. The crop leaves room in his
-           direction of gaze; on mobile it opens out to head, shoulder and
-           apron (tyll-m). The file is named "Tyll-final2" — the public name
-           is always "Tyll Schulte". -->
-      <div class="crew reveal">
-        <figure class="crew-photo">
-          <span class="ph">
-            <picture>
-              <source media="(max-width: 1023px)" type="image/webp" srcset="../assets/img/tyll-m-450.webp 450w, ../assets/img/tyll-m-900.webp 900w" sizes="(max-width: 639px) 56vw, 30vw">
-              <source media="(max-width: 1023px)" type="image/jpeg" srcset="../assets/img/tyll-m-450.jpg 450w, ../assets/img/tyll-m-900.jpg 900w" sizes="(max-width: 639px) 56vw, 30vw">
-              <source type="image/webp" srcset="../assets/img/tyll-500.webp 500w, ../assets/img/tyll-1000.webp 1000w" sizes="180px">
-              <img src="../assets/img/tyll-500.jpg" srcset="../assets/img/tyll-500.jpg 500w, ../assets/img/tyll-1000.jpg 1000w" sizes="(max-width: 639px) 56vw, (max-width: 1023px) 30vw, 180px" width="500" height="750" loading="lazy" decoding="async" alt="Tyll Schulte in an apron at work in the bakery">
-            </picture>
-          </span>
-        </figure>
-        <p><strong>Tyll Schulte</strong> trained as both a chef and a pastry chef. Together with Gregor Buschmann, he gets the cakes, tarts and patisserie ready to go.</p>
-      </div>
+        </div>
+        <div class="bs-detail"><span class="ph">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/umfuellen-320.webp 320w, ../assets/img/umfuellen-640.webp 640w" sizes="(max-width: 739px) 34vw, (max-width: 1360px) 20vw, 242px">
+            <img src="../assets/img/umfuellen-320.jpg" srcset="../assets/img/umfuellen-320.jpg 320w, ../assets/img/umfuellen-640.jpg 640w" sizes="(max-width: 739px) 34vw, (max-width: 1360px) 20vw, 242px" width="320" height="480" loading="lazy" decoding="async" alt="Gregor Buschmann pours a red liquid into a pot.">
+          </picture>
+        </span></div>
+        <figcaption>Tyll Schulte at the mixing bowl.</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ================= PICTURES — four vertical tracks ================= -->
   <section class="galerie" id="pictures" aria-labelledby="galerie-h">
     <div class="inner">
-      <div class="g-head">
-        <p class="kicker"><span class="k-mark" aria-hidden="true"></span>Pictures</p>
-        <h2 class="g-line" id="galerie-h">A week in Akademiestraße.</h2>
+      <div class="gallery-opening">
+        <div class="g-head">
+          <h2 id="galerie-h">A look through the window.</h2>
+        </div>
+        <figure class="g-team">
+          <a class="gallery-link" href="../assets/img/window-team-1200.jpg" aria-label="Take a peek inside – open the photo gallery"><span class="ph">
+            <picture>
+                <source type="image/webp" srcset="../assets/img/window-team-600.webp 600w, ../assets/img/window-team-1200.webp 1200w" sizes="(max-width: 739px) 82vw, (max-width: 1099px) 44vw, 464px">
+                <img src="../assets/img/window-team-600.jpg" srcset="../assets/img/window-team-600.jpg 600w, ../assets/img/window-team-1200.jpg 1200w" sizes="(max-width: 739px) 82vw, (max-width: 1099px) 44vw, 464px" width="600" height="600" loading="lazy" alt="Two people smiling from the open serving window">
+              </picture>
+          </span><span class="gallery-action">Take a peek inside <span class="gallery-arrow" aria-hidden="true">→</span></span></a>
+        </figure>
       </div>
       <div class="g-board">
-        <!-- Track 1 — very narrow, tall lead image, starts at the top. -->
-        <div class="g-track g-t1">
-          <figure class="g-copper reveal">
-            <span class="ph ph-edge">
-              <picture>
-                <source type="image/webp" srcset="../assets/img/copper-800.webp 800w, ../assets/img/copper-1200.webp 1200w" sizes="(max-width: 639px) 58vw, (max-width: 1023px) 46vw, 250px">
-                <img src="../assets/img/copper-800.jpg" srcset="../assets/img/copper-800.jpg 800w, ../assets/img/copper-1200.jpg 1200w" sizes="(max-width: 639px) 58vw, (max-width: 1023px) 46vw, 250px" width="800" height="1198" loading="lazy" alt="Large whisk in a copper bowl with whipped pale cream">
+        <figure class="g-copper">
+          <a class="gallery-link" href="../assets/img/copper-1200.jpg" aria-label="Open photo · Whisk in the copper bowl"><span class="ph">
+            <picture>
+                <source type="image/webp" srcset="../assets/img/copper-800.webp 800w, ../assets/img/copper-1200.webp 1200w" sizes="(max-width: 739px) 64vw, (max-width: 1199px) 30vw, 340px">
+                <img src="../assets/img/copper-800.jpg" srcset="../assets/img/copper-800.jpg 800w, ../assets/img/copper-1200.jpg 1200w" sizes="(max-width: 739px) 64vw, (max-width: 1199px) 30vw, 340px" width="800" height="1198" loading="lazy" alt="Large whisk in a copper bowl with whipped pale cream">
               </picture>
-            </span>
+          </span></a>
+          <figcaption class="copper-caption">
+            <blockquote><p>“Eat more cream cake!”</p><cite>Gregor Buschmann · <a href="https://thedorf.de/gesichter/ein-tag-mit/gregor-buschmann/" target="_blank" rel="noopener noreferrer">THE DORF, THE MAG No. 5</a></cite></blockquote>
+            <p class="body" id="intro-h">Gregor and Tyll whip the cream for their cakes in a copper bowl.</p>
+          </figcaption>
+        </figure>
+        <figure class="g-cherries">
+          <a class="gallery-link" href="../assets/img/cherries-1200.jpg" aria-label="Open photo · Cherry filling"><span class="ph">
+            <picture>
+                <source type="image/webp" srcset="../assets/img/cherries-800.webp 800w, ../assets/img/cherries-1200.webp 1200w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 45vw, 530px">
+                <img src="../assets/img/cherries-800.jpg" srcset="../assets/img/cherries-800.jpg 800w, ../assets/img/cherries-1200.jpg 1200w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 45vw, 530px" width="800" height="1198" loading="lazy" alt="Hand above a glossy cherry filling in a cake frame">
+              </picture>
+          </span></a>
+        </figure>
+        <figure class="g-butter">
+          <a class="gallery-link" href="../assets/img/butter-1200.jpg" aria-label="Open photo · Butter and chocolate"><span class="ph">
+            <picture>
+              <source type="image/webp" srcset="../assets/img/butter-600.webp 600w, ../assets/img/butter-1200.webp 1200w" sizes="(max-width: 739px) 68vw, (max-width: 1199px) 30vw, 340px">
+              <img src="../assets/img/butter-600.jpg" srcset="../assets/img/butter-600.jpg 600w, ../assets/img/butter-1200.jpg 1200w" sizes="(max-width: 739px) 68vw, (max-width: 1199px) 30vw, 340px" width="600" height="898" loading="lazy" alt="Butter on dark chocolate pieces in a stainless steel bowl">
+            </picture>
+          </span></a>
+        </figure>
+        <figure class="g-almonds">
+          <a class="gallery-link" href="../assets/img/almonds-1200.jpg" aria-label="Open photo · Flaked almonds"><span class="ph">
+            <picture>
+                <source type="image/webp" srcset="../assets/img/almonds-600.webp 600w, ../assets/img/almonds-1200.webp 1200w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 30vw, 340px">
+                <img src="../assets/img/almonds-600.jpg" srcset="../assets/img/almonds-600.jpg 600w, ../assets/img/almonds-1200.jpg 1200w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 30vw, 340px" width="600" height="898" loading="lazy" alt="Close-up of flaked almonds">
+              </picture>
+          </span></a>
+        </figure>
+        <figure class="g-coffee">
+          <a class="gallery-link" href="../assets/img/coffee-800.jpg" aria-label="Open photo · At the espresso machine"><span class="ph">
+            <picture>
+                <source media="(max-width: 1023px)" type="image/webp" srcset="../assets/img/coffee-m-300.webp 300w, ../assets/img/coffee-m-600.webp 600w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 22vw, 250px">
+                <source media="(max-width: 1023px)" type="image/jpeg" srcset="../assets/img/coffee-m-300.jpg 300w, ../assets/img/coffee-m-600.jpg 600w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 22vw, 250px">
+                <source type="image/webp" srcset="../assets/img/coffee-400.webp 400w, ../assets/img/coffee-800.webp 800w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 22vw, 250px">
+                <img src="../assets/img/coffee-400.jpg" srcset="../assets/img/coffee-400.jpg 400w, ../assets/img/coffee-800.jpg 800w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 22vw, 250px" width="400" height="600" loading="lazy" alt="Detail of the coffee machine in the bakery: chrome group head, steam arm and drip tray">
+              </picture>
+          </span></a>
+        </figure>
+      </div>
+      <div class="christmas-baking" id="christmas-baking">
+        <h3>Christmas in the bakery</h3>
+        <p>In the weeks before Christmas, Gregor and Tyll bake stollen, vanilla crescents, almond biscuits and other Christmas treats.</p>
+        <div class="christmas-photos">
+          <figure>
+            <div class="advent-prints">
+              <a class="gallery-link" href="../assets/img/advent-stollen-1100.jpg">
+                <picture>
+                  <source type="image/webp" srcset="../assets/img/advent-stollen-560.webp 560w, ../assets/img/advent-stollen-1100.webp 1100w" sizes="(max-width: 739px) 90vw, (max-width: 1199px) 42vw, 480px">
+                  <img src="../assets/img/advent-stollen-560.jpg" srcset="../assets/img/advent-stollen-560.jpg 560w, ../assets/img/advent-stollen-1100.jpg 1100w" sizes="(max-width: 739px) 90vw, (max-width: 1199px) 42vw, 480px" width="560" height="560" loading="lazy" decoding="async" alt="Stollen dusted with icing sugar, sliced open on the wooden counter.">
+                </picture>
+              </a>
+            </div>
+            <figcaption>Stollen with icing sugar</figcaption>
           </figure>
-        </div>
-        <!-- Track 2 — slim band of material: texture and repetition as an
-             in-between motif, not a product shot. -->
-        <div class="g-track g-t2">
-          <figure class="g-almonds reveal">
-            <span class="ph">
-              <picture>
-                <source type="image/webp" srcset="../assets/img/almonds-600.webp 600w, ../assets/img/almonds-1200.webp 1200w" sizes="(max-width: 639px) 58vw, (max-width: 1023px) 46vw, 320px">
-                <img src="../assets/img/almonds-600.jpg" srcset="../assets/img/almonds-600.jpg 600w, ../assets/img/almonds-1200.jpg 1200w" sizes="(max-width: 639px) 58vw, (max-width: 1023px) 46vw, 320px" width="600" height="898" loading="lazy" alt="Close-up of flaked almonds">
-              </picture>
-            </span>
-          </figure>
-        </div>
-        <!-- Track 3 — the encounter carries the track and therefore gets the
-             wider column; the cherry detail closes it underneath. -->
-        <div class="g-track g-t3">
-          <figure class="g-team reveal">
-            <span class="ph">
-              <picture>
-                <source type="image/webp" srcset="../assets/img/window-team-600.webp 600w, ../assets/img/window-team-1200.webp 1200w" sizes="(max-width: 639px) 66vw, (max-width: 1023px) 92vw, 310px">
-                <img src="../assets/img/window-team-600.jpg" srcset="../assets/img/window-team-600.jpg 600w, ../assets/img/window-team-1200.jpg 1200w" sizes="(max-width: 639px) 66vw, (max-width: 1023px) 92vw, 310px" width="600" height="968" loading="lazy" alt="Two smiling women behind the serving window">
-              </picture>
-            </span>
-          </figure>
-          <figure class="g-cherries reveal">
-            <span class="ph">
-              <picture>
-                <source type="image/webp" srcset="../assets/img/cherries-800.webp 800w, ../assets/img/cherries-1200.webp 1200w" sizes="(max-width: 639px) 42vw, (max-width: 1023px) 46vw, 310px">
-                <img src="../assets/img/cherries-800.jpg" srcset="../assets/img/cherries-800.jpg 800w, ../assets/img/cherries-1200.jpg 1200w" sizes="(max-width: 639px) 42vw, (max-width: 1023px) 46vw, 310px" width="800" height="1198" loading="lazy" alt="Hand above a glossy cherry filling in a cake frame">
-              </picture>
-            </span>
-          </figure>
-        </div>
-        <!-- Track 4 — wider vertical lead image, starts lowest. -->
-        <div class="g-track g-t4">
-          <!-- Materialdetail: schliesst die freie Flaeche oben rechts und
-               teilt die rechte Achse mit dem Bild darunter. Kein Rahmen,
-               keine Caption — nur Position, Crop und Porzellanflaeche. -->
-          <figure class="g-coffee reveal">
-            <span class="ph">
-              <picture>
-                <source media="(max-width: 1023px)" type="image/webp" srcset="../assets/img/coffee-m-300.webp 300w, ../assets/img/coffee-m-600.webp 600w" sizes="(max-width: 639px) 31vw, 24vw">
-                <source media="(max-width: 1023px)" type="image/jpeg" srcset="../assets/img/coffee-m-300.jpg 300w, ../assets/img/coffee-m-600.jpg 600w" sizes="(max-width: 639px) 31vw, 24vw">
-                <source type="image/webp" srcset="../assets/img/coffee-400.webp 400w, ../assets/img/coffee-800.webp 800w" sizes="245px">
-                <img src="../assets/img/coffee-400.jpg" srcset="../assets/img/coffee-400.jpg 400w, ../assets/img/coffee-800.jpg 800w" sizes="(max-width: 639px) 31vw, (max-width: 1023px) 24vw, 245px" width="400" height="600" loading="lazy" alt="Detail of the coffee machine in the bakery: chrome group head, steam arm and drip tray">
-              </picture>
-            </span>
-          </figure>
-          <figure class="g-piping reveal">
-            <span class="ph">
-              <picture>
-                <source type="image/webp" srcset="../assets/img/piping-600.webp 600w, ../assets/img/piping-1200.webp 1200w" sizes="(max-width: 639px) 42vw, (max-width: 1023px) 46vw, 370px">
-                <img src="../assets/img/piping-600.jpg" srcset="../assets/img/piping-600.jpg 600w, ../assets/img/piping-1200.jpg 1200w" sizes="(max-width: 639px) 42vw, (max-width: 1023px) 46vw, 370px" width="600" height="974" loading="lazy" alt="Baker filling a piping bag with a pale mixture">
-              </picture>
-            </span>
+          <figure>
+            <div class="advent-prints">
+              <a class="gallery-link" href="../assets/img/advent-mandelblech-960.jpg">
+                <picture>
+                  <source type="image/webp" srcset="../assets/img/advent-mandelblech-420.webp 420w, ../assets/img/advent-mandelblech-960.webp 960w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 23vw, 270px">
+                  <img src="../assets/img/advent-mandelblech-420.jpg" srcset="../assets/img/advent-mandelblech-420.jpg 420w, ../assets/img/advent-mandelblech-960.jpg 960w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 23vw, 270px" width="420" height="560" loading="lazy" decoding="async" alt="Rows of golden almond biscuits standing on a baking tray.">
+                </picture>
+              </a>
+              <a class="gallery-link" href="../assets/img/advent-mandeldetail-960.jpg">
+                <picture>
+                  <source type="image/webp" srcset="../assets/img/advent-mandeldetail-420.webp 420w, ../assets/img/advent-mandeldetail-960.webp 960w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 23vw, 270px">
+                  <img src="../assets/img/advent-mandeldetail-420.jpg" srcset="../assets/img/advent-mandeldetail-420.jpg 420w, ../assets/img/advent-mandeldetail-960.jpg 960w" sizes="(max-width: 739px) 44vw, (max-width: 1199px) 23vw, 270px" width="420" height="560" loading="lazy" decoding="async" alt="Thin biscuit edges and flaked almonds seen up close.">
+                </picture>
+              </a>
+            </div>
+            <figcaption>Almond biscuits, tray and detail</figcaption>
           </figure>
         </div>
       </div>
+      <dialog class="photo-viewer" aria-label="Photo viewer">
+        <form method="dialog"><button class="viewer-close" autofocus>Close <span aria-hidden="true">×</span></button></form>
+        <figure><div class="viewer-image"></div><figcaption aria-live="polite"></figcaption></figure>
+        <div class="viewer-controls">
+          <button type="button" class="viewer-prev" aria-label="Previous photo">←</button>
+          <span class="viewer-count" aria-hidden="true"></span>
+          <button type="button" class="viewer-next" aria-label="Next photo">→</button>
+        </div>
+      </dialog>
     </div>
   </section>
 
   <!-- ================= CATERING ================= -->
-  <section class="catering on-dark" id="catering" aria-labelledby="catering-h">
-    <div class="inner">
-      <div class="cat-head">
-        <div>
-          <p class="kicker"><span class="k-mark" aria-hidden="true"></span>Catering</p>
-          <h2 id="catering-h">For cafés, companies and private occasions.</h2>
-        </div>
-        <!-- Material shot: butter on chocolate, centred in the portrait. -->
-        <figure class="cat-photo reveal">
-          <span class="ph">
-            <picture>
-              <source type="image/webp" srcset="../assets/img/butter-600.webp 600w, ../assets/img/butter-1200.webp 1200w" sizes="(max-width: 639px) 58vw, (max-width: 1023px) 60vw, 272px">
-              <img src="../assets/img/butter-600.jpg" srcset="../assets/img/butter-600.jpg 600w, ../assets/img/butter-1200.jpg 1200w" sizes="(max-width: 639px) 58vw, (max-width: 1023px) 60vw, 272px" width="600" height="898" loading="lazy" alt="Butter on dark chocolate pieces in a stainless steel bowl">
-            </picture>
-          </span>
-        </figure>
+  <section class="catering" id="catering" aria-labelledby="catering-h">
+    <div class="inner cat-layout">
+      <div class="cat-intro">
+        <p class="chapter-label">Catering</p>
+        <h2 id="catering-h">For café counters and birthday tables.</h2>
+        <p class="body">Claudia Fourmont takes the orders and delivers the cakes herself. If you’re planning a celebration, let her know the date and roughly how many guests you’re expecting.</p>
+        <p class="cat-note">
+          <a class="cat-email" href="mailto:augustbuschmann@icloud.com?subject=Catering%20enquiry">Ask about catering</a>
+          <a href="tel:+491726691969">+49 172 66 91 969</a>
+        </p>
       </div>
-      <div class="cat-cols">
-        <div class="reveal">
-          <h3>Cafés and restaurants</h3>
-          <p>Cakes, tarts and patisserie for businesses that cannot or would rather not bake everything themselves — baked and delivered during the week.</p>
-        </div>
-        <div class="reveal">
-          <h3>Companies</h3>
-          <p>For meetings, receptions and celebrations. Agreed beforehand, delivered on time.</p>
-        </div>
-        <div class="reveal">
-          <h3>Private occasions</h3>
-          <p>For birthdays and celebrations — including the milestone ones nobody wants said out loud.</p>
-        </div>
-      </div>
-      <p class="cat-note">
-        <span>Delivered across Düsseldorf</span>
-        <a href="#location">To the location <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1v9M1.5 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
-      </p>
+      <figure class="cat-photo">
+        <span class="ph">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/piping-600.webp 600w, ../assets/img/piping-1200.webp 1200w" sizes="(max-width: 739px) 90vw, (max-width: 1360px) 36vw, 465px">
+            <img src="../assets/img/piping-600.jpg" srcset="../assets/img/piping-600.jpg 600w, ../assets/img/piping-1200.jpg 1200w" sizes="(max-width: 739px) 90vw, (max-width: 1360px) 36vw, 465px" width="600" height="974" loading="lazy" alt="Baker filling a piping bag with a pale mixture">
+          </picture>
+        </span>
+      </figure>
+      <dl class="cat-menu">
+        <div><dt>Cafés &amp; restaurants</dt><dd>For regular deliveries, tell Claudia where your café is and how often you need cakes. <a class="trade-link" href="mailto:augustbuschmann@icloud.com?subject=Regular%20cake%20deliveries">Ask about café deliveries</a></dd></div>
+        <div><dt>Businesses</dt><dd>For meetings, receptions and office celebrations.</dd></div>
+        <div><dt>Private celebrations</dt><dd>A birthday cake or a selection of cakes to share.</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- ================= THE SATURDAY WINDOW ================= -->
-  <section class="samstag on-dark" id="saturday" aria-labelledby="samstag-h">
-    <div class="inner">
-      <div class="sam-grid">
-        <div class="sam-text">
-          <h2 class="serif" id="samstag-h">On Saturdays, the window opens.</h2>
-          <!-- "Window" appears in the headline and deliberately not again: the
-               service point is established, so the paragraph does not explain
-               it twice but says what guests can expect. -->
-          <p class="body">Coffee and cake are served from 12 noon to 5 pm. Tables and chairs are set out in front. The bakery itself stays exactly what it is: a bakery.</p>
-          <p class="sam-facts">
-            Saturday · 12 noon–5 pm
-            <span>Akademiestraße 8, Old Town</span>
-          </p>
-        </div>
-        <!-- Claudia stays the subject; the guest is only context. -->
-        <figure class="sam-claudia reveal">
-          <span class="ph">
-            <picture>
-              <source media="(max-width: 1023px)" type="image/webp" srcset="../assets/img/claudia-m-400.webp 400w, ../assets/img/claudia-m-790.webp 790w" sizes="(max-width: 639px) 62vw, 369px">
-              <source media="(max-width: 1023px)" type="image/jpeg" srcset="../assets/img/claudia-m-400.jpg 400w, ../assets/img/claudia-m-790.jpg 790w" sizes="(max-width: 639px) 62vw, 369px">
-              <source type="image/webp" srcset="../assets/img/claudia-500.webp 500w, ../assets/img/claudia-950.webp 950w" sizes="400px">
-              <img src="../assets/img/claudia-500.jpg" srcset="../assets/img/claudia-500.jpg 500w, ../assets/img/claudia-950.jpg 950w" sizes="(max-width: 639px) 62vw, (max-width: 1023px) 369px, 400px" width="500" height="833" loading="lazy" decoding="async" alt="Claudia Fourmont laughing behind the open serving window, a guest in front of it">
-            </picture>
-          </span>
-        </figure>
-        <!-- Second, narrow detail: person and espresso machine together. -->
-        <figure class="sam-side reveal">
-          <span class="ph">
-            <picture>
-              <source media="(max-width: 1023px)" type="image/webp" srcset="../assets/img/barista-m-300.webp 300w, ../assets/img/barista-m-600.webp 600w" sizes="(max-width: 639px) 30vw, 46vw">
-              <source media="(max-width: 1023px)" type="image/jpeg" srcset="../assets/img/barista-m-300.jpg 300w, ../assets/img/barista-m-600.jpg 600w" sizes="(max-width: 639px) 30vw, 46vw">
-              <source type="image/webp" srcset="../assets/img/barista-800.webp 800w, ../assets/img/barista-1200.webp 1200w" sizes="260px">
-              <img src="../assets/img/barista-800.jpg" srcset="../assets/img/barista-800.jpg 800w, ../assets/img/barista-1200.jpg 1200w" sizes="(max-width: 639px) 30vw, (max-width: 1023px) 46vw, 260px" width="800" height="1198" loading="lazy" alt="Person making coffee at the espresso machine">
-            </picture>
-          </span>
-        </figure>
-        <!-- Claudia sits directly beneath her own picture — the name belongs to
-             the face above it, so no caption is needed. "Serving guests"
-             rather than "at the window": the word stays reserved for this
-             section&#39;s headline. -->
-        <div class="sam-person reveal">
-          <p><strong>Claudia Fourmont</strong> keeps an eye on orders and organisation and takes the finished cakes where they need to go. On Saturdays, she is often one of the familiar faces serving guests.</p>
+  <section class="samstag" id="saturday" aria-labelledby="samstag-h">
+    <div class="inner sam-layout">
+      <div class="sam-text">
+        <h2 id="samstag-h">On Saturdays, the window opens.</h2>
+        <p class="body">You can have a coffee with your cake. If you’d like to stay a while, take a seat at one of the tables outside.</p>
+        <p class="sam-season">In winter, we also serve our famous Kaiserschmarrn, a fluffy pancake served in pieces. <a href="#christmas-baking">A look inside the Christmas bakery <span aria-hidden="true">↑</span></a></p>
+        <div class="sam-visit">
+          <p class="chapter-label">Saturdays</p>
+          <p class="sam-hours">Noon–5 pm</p>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Akademiestra%C3%9Fe%208%2C%2040213%20D%C3%BCsseldorf%2C%20Deutschland" rel="noreferrer">Directions to Akademiestraße 8 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+      <figure class="sam-photos">
+        <div class="sam-claudia"><span class="ph">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/claudia-espresso-560.webp 560w, ../assets/img/claudia-espresso-1000.webp 1000w" sizes="(max-width: 739px) 58vw, (max-width: 1360px) 34vw, 440px">
+            <img src="../assets/img/claudia-espresso-560.jpg" srcset="../assets/img/claudia-espresso-560.jpg 560w, ../assets/img/claudia-espresso-1000.jpg 1000w" sizes="(max-width: 739px) 58vw, (max-width: 1360px) 34vw, 440px" width="560" height="700" loading="lazy" decoding="async" alt="Claudia Fourmont at the espresso machine, with cakes on the shelves behind her.">
+          </picture>
+        </span></div>
+        <div class="sam-side"><span class="ph">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/claudia-fenstergast-420.webp 420w, ../assets/img/claudia-fenstergast-840.webp 840w" sizes="(max-width: 739px) 38vw, (max-width: 1360px) 20vw, 243px">
+            <img src="../assets/img/claudia-fenstergast-420.jpg" srcset="../assets/img/claudia-fenstergast-420.jpg 420w, ../assets/img/claudia-fenstergast-840.jpg 840w" sizes="(max-width: 739px) 38vw, (max-width: 1360px) 20vw, 243px" width="420" height="525" loading="lazy" decoding="async" alt="Claudia Fourmont laughing behind the open serving window, a guest in front of it">
+          </picture>
+        </span></div>
+        <figcaption class="sam-person">Claudia Fourmont at the espresso machine and the Saturday window.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -456,59 +413,24 @@
   <section class="standort on-dark" id="location" aria-labelledby="standort-h">
     <div class="inner">
       <div class="st-grid">
-        <div class="reveal">
-          <p class="kicker"><span class="k-mark" aria-hidden="true"></span>Location</p>
+        <div>
+          <p class="chapter-label">Visit and contact</p>
           <h2 id="standort-h">Akademiestraße 8.</h2>
-          <p class="st-lede">In the middle of Düsseldorf’s Old Town — the same address as in 1846.</p>
-          <div class="st-info">
-            <div>
-              <h3>Address</h3>
-              <address>
-                <strong>Buschmann 1846</strong><br>
-                Akademiestraße 8<br>
-                40213 Düsseldorf
-              </address>
-            </div>
-            <div>
-              <h3>For guests</h3>
-              Saturdays 12 noon–5 pm<br>Coffee and cake.
-            </div>
-            <div>
-              <h3>Follow</h3>
-              <div class="social-links">
-                <a href="https://www.instagram.com/buschmann1846/" target="_blank" rel="noopener noreferrer" aria-label="Buschmann 1846 on Instagram, opens in a new tab">
-                  <svg class="soc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <defs><linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0">
-                      <stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/>
-                      <stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/>
-                    </linearGradient></defs>
-                    <rect width="24" height="24" rx="6.5" fill="url(#ig-grad)"/>
-                    <rect x="5.3" y="5.3" width="13.4" height="13.4" rx="4.2" fill="none" stroke="#fff" stroke-width="1.6"/>
-                    <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.6"/>
-                    <circle cx="17" cy="7" r="1.05" fill="#fff"/>
-                  </svg>
-                  <span>@buschmann1846</span>
-                </a>
-                <a href="https://www.facebook.com/Buschmannduesseldorf" target="_blank" rel="noopener noreferrer" aria-label="Buschmann 1846 on Facebook, opens in a new tab">
-                  <svg class="soc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect width="24" height="24" rx="6.5" fill="#1877F2"/>
-                    <path fill="#fff" d="M15.9 12.6h-2.3V20h-3.1v-7.4H8.6v-2.7h1.9V8.2c0-2.2 1.3-3.4 3.6-3.4h2v2.7h-1.4c-.8 0-1.1.3-1.1 1v1.4h2.6l-.3 2.7z"/>
-                  </svg>
-                  <span>Buschmann Düsseldorf</span>
-                </a>
-              </div>
-            </div>
-          </div>
+          <address class="st-address">40213 Düsseldorf · Old Town</address>
+          <p class="st-landmark">The bakery is just around the corner from the Uerige brewery. Look for the sign above the window that reads “Bäckerei von Aug. Buschmann”.</p>
+          <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Akademiestra%C3%9Fe%208%2C%2040213%20D%C3%BCsseldorf%2C%20Deutschland" rel="noreferrer">Directions in Google Maps <span aria-hidden="true">↗</span></a>
         </div>
-        <!-- Place shot: guest at the serving window, chalkboard as context. -->
-        <figure class="st-photo reveal">
-          <span class="ph">
-            <picture>
-              <source type="image/webp" srcset="../assets/img/window-outside-600.webp 600w, ../assets/img/window-outside-1200.webp 1200w" sizes="(max-width: 639px) 62vw, (max-width: 1023px) 92vw, 320px">
-              <img src="../assets/img/window-outside-600.jpg" srcset="../assets/img/window-outside-600.jpg 600w, ../assets/img/window-outside-1200.jpg 1200w" sizes="(max-width: 639px) 62vw, (max-width: 1023px) 92vw, 320px" width="600" height="898" loading="lazy" alt="Guest ordering at the serving window in Akademiestraße, next to a chalkboard with the coffee list">
-            </picture>
-          </span>
-        </figure>
+        <div class="st-info">
+            <div class="st-contact">
+              <h3 id="contact" tabindex="-1">Contact the bakery</h3>
+              <a href="tel:+491726691969">+49 172 66 91 969</a>
+              <a href="mailto:augustbuschmann@icloud.com">augustbuschmann@icloud.com</a>
+            </div>
+            <div>
+              <h3>At the Saturday window</h3>
+              <p>Noon–5 pm</p>
+            </div>
+        </div>
       </div>
     </div>
   </section>
@@ -516,50 +438,50 @@
 
 <!-- ================= FOOTER ================= -->
 <footer>
-  <div class="f-main">
-    <div class="inner">
-      <p class="f-claim">In Akademiestraße since 1846.</p>
-      <div class="f-grid">
-        <div class="f-logo">
-          <img src="../assets/img/logo-mark.png" alt="Buschmann 1846 – Patisserie Catering" width="374" height="346" loading="lazy">
-        </div>
+  <div class="inner footer-inner">
+    <div class="signet-rule" aria-hidden="true"><span></span></div>
+    <div class="footer-main">
+      <div class="footer-farewell">
+        <picture>
+              <source type="image/webp" srcset="../assets/img/window-outside-600.webp 600w, ../assets/img/window-outside-1200.webp 1200w" sizes="(max-width: 739px) 36vw, (max-width: 1200px) 20vw, 250px">
+              <img src="../assets/img/window-outside-600.jpg" srcset="../assets/img/window-outside-600.jpg 600w, ../assets/img/window-outside-1200.jpg 1200w" sizes="(max-width: 739px) 36vw, (max-width: 1200px) 20vw, 250px" width="600" height="898" loading="lazy" alt="Guest ordering at the serving window in Akademiestraße, next to a chalkboard with the coffee list">
+            </picture>
         <div>
-          <h2>Visit</h2>
-          <ul>
-            <li>Akademiestraße 8</li>
-            <li>40213 Düsseldorf</li>
-            <li>Saturdays 12 noon–5 pm</li>
-          </ul>
-        </div>
-        <div>
-          <h2 id="footer-nav" tabindex="-1">Site</h2>
-          <ul>
-            <li><a href="#history">History</a></li>
-            <li><a href="#patisserie">Patisserie</a></li>
-            <li><a href="#catering">Catering</a></li>
-            <li><a href="#saturday">Saturday</a></li>
-            <li><a href="#location">Location</a></li>
-            <li><a href="legal-notice/">Legal Notice</a></li>
-            <li><a href="privacy/">Privacy</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>What we make</h2>
-          <ul>
-            <li>Patisserie and cakes</li>
-            <li>Supplying cafés and restaurants</li>
-            <li>Catering by arrangement</li>
-          </ul>
+          <p class="f-claim">See you at the window on Saturday.</p>
+          <a href="#saturday">Opening hours <span aria-hidden="true">↑</span></a>
         </div>
       </div>
+      <nav class="footer-nav" aria-labelledby="footer-nav">
+        <h2 id="footer-nav" tabindex="-1">Explore</h2>
+        <ul>
+            <li><a href="#patisserie">Patisserie</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#bakery">The bakery</a></li>
+            <li><a href="#pictures">Photo essay</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Visits and enquiries">
+        <h2>Visits and enquiries</h2>
+        <ul>
+            <li><a href="#catering">Catering</a></li>
+            <li><a href="#saturday">Saturday window</a></li>
+            <li><a href="#location">Visit and contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
-  <div class="f-base">
-    <span>Buschmann 1846 · Patisserie &amp; Catering · Düsseldorf</span>
-    <span>Est. 1846</span>
+    <div class="footer-base">
+      <nav aria-label="Legal information">
+        <a href="legal-notice/">Legal notice</a>
+        <a href="privacy/">Privacy</a>
+      </nav>
+      <nav id="social" aria-label="Buschmann on social media">
+        <a href="https://www.instagram.com/buschmann1846/" rel="noreferrer"><img src="../assets/img/instagram.svg" alt="" width="20" height="20"> Instagram</a>
+        <a href="https://www.facebook.com/Buschmannduesseldorf" rel="noreferrer"><img src="../assets/img/facebook.svg" alt="" width="20" height="20"> Facebook</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=10" defer></script>
+<script src="../assets/js/main.js?v=14" defer></script>
 </body>
 </html>

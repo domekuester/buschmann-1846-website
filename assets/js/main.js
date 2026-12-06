@@ -1,4 +1,4 @@
-/* Buschmann 1846 — Mobiles Menü und einmaliges Bild-Reveal */
+/* Buschmann 1846 — Navigation und Bildansicht */
 (function () {
   'use strict';
 
@@ -54,6 +54,48 @@
     }
   });
 
+  /* Die Fotolinks öffnen ohne Dialog-Unterstützung direkt das große Bild. */
+  var viewer = document.querySelector('.photo-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    var photoLinks = Array.from(document.querySelectorAll('.gallery-link'));
+    var photo = document.createElement('img');
+    var caption = viewer.querySelector('figcaption');
+    var count = viewer.querySelector('.viewer-count');
+    var current = 0;
+    var opener;
+    viewer.querySelector('.viewer-image').appendChild(photo);
+
+    function showPhoto(index) {
+      current = (index + photoLinks.length) % photoLinks.length;
+      var link = photoLinks[current];
+      photo.src = link.href;
+      photo.alt = '';
+      caption.textContent = link.querySelector('img').alt;
+      count.textContent = (current + 1) + ' / ' + photoLinks.length;
+    }
+
+    photoLinks.forEach(function (link, index) {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        opener = link;
+        showPhoto(index);
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('.viewer-prev').addEventListener('click', function () { showPhoto(current - 1); });
+    viewer.querySelector('.viewer-next').addEventListener('click', function () { showPhoto(current + 1); });
+    viewer.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+    viewer.addEventListener('close', function () {
+      if (opener) opener.focus({preventScroll: true});
+    });
+  }
+
+
   /* ---------- Sprachwechsel: Abschnitt mitnehmen ----------
      Die Sprachlinks funktionieren ohne JavaScript vollständig — sie zeigen
      auf / bzw. /en/. Läuft JS, hängen wir zusätzlich den passenden Anker
@@ -63,7 +105,7 @@
      und wird unverändert übernommen. */
   var sections = {
     geschichte: 'history', chronologie: 'timeline', backstube: 'bakery',
-    galerie: 'pictures', samstag: 'saturday', standort: 'location',
+    galerie: 'pictures', weihnachtsbaeckerei: 'christmas-baking', samstag: 'saturday', standort: 'location',
     anbieter: 'provider', kontakt: 'contact', verantwortlicher: 'controller',
     hinweise: 'general', verschluesselung: 'encryption', rechte: 'rights',
     widerspruch: 'objection', beschwerde: 'complaint', aktualitaet: 'effective-date',
@@ -71,15 +113,36 @@
   };
   Object.keys(sections).forEach(function (de) { sections[sections[de]] = de; });
 
+  var chapters = Array.from(document.querySelectorAll('main > section[id]'));
+  function readingAnchor() {
+    var hash = window.location.hash.slice(1);
+    var target = document.getElementById(hash);
+    if (!chapters.length) return target ? hash : '';
+    var readingLine = document.querySelector('.brandhead').getBoundingClientRect().bottom + 24;
+    var chapter = chapters.find(function (item) {
+      var rect = item.getBoundingClientRect();
+      return rect.top <= readingLine && rect.bottom > readingLine;
+    });
+    if (!chapter) return target && target.getBoundingClientRect().top >= 0 ? hash : '';
+    if (target && chapter.contains(target)) return hash;
+    return chapter.id === 'top' ? '' : chapter.id;
+  }
+
   document.querySelectorAll('.lang a:not([aria-current]), .m-lang a:not([aria-current])').forEach(function (link) {
     var base = link.getAttribute('href');
-    function updateLanguageLink() {
-      var id = window.location.hash.slice(1);
-      var section = document.getElementById(id);
-      link.setAttribute('href', section ? base + '#' + (sections[id] || id) : base);
+    function setLanguageAnchor(id) {
+      link.setAttribute('href', id ? base + '#' + (sections[id] || id) : base);
     }
-    updateLanguageLink();
-    window.addEventListener('hashchange', updateLanguageLink);
+    function syncHash() {
+      var hash = window.location.hash.slice(1);
+      setLanguageAnchor(document.getElementById(hash) ? hash : '');
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    function followReadingPosition() { setLanguageAnchor(readingAnchor()); }
+    link.addEventListener('focus', followReadingPosition);
+    link.addEventListener('pointerdown', followReadingPosition);
+    link.addEventListener('click', followReadingPosition);
   });
 
   /* ---------- Kompakter Header beim Scrollen ----------
@@ -103,22 +166,4 @@
     pruefen();
   }
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Bild-Reveal, einmalig ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-    document.documentElement.classList.add('has-reveals');
-  }
 })();
