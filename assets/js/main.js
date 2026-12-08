@@ -111,6 +111,7 @@
     anbieter: 'provider', kontakt: 'contact', verantwortlicher: 'controller',
     hinweise: 'general', verschluesselung: 'encryption', rechte: 'rights',
     widerspruch: 'objection', beschwerde: 'complaint', aktualitaet: 'effective-date',
+    'fertig-verpackt': 'ready-packed',
     'geschichte-h': 'history-h'
   };
   Object.keys(sections).forEach(function (de) { sections[sections[de]] = de; });

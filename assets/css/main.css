@@ -751,7 +751,7 @@ blockquote cite a:hover, blockquote cite a:focus-visible {
 }
 .trade-link { display: flex; width: fit-content; }
 /* Feste Bildachsen für Arbeitsschritte und saisonale Serien. */
-.bake-photos, .season-photos figure { scroll-margin-top: calc(var(--head-h) + 1rem); }
+.bake-photos, .season-photos figure, .biscuit-bag { scroll-margin-top: calc(var(--head-h) + 1rem); }
 .bake-prints, .season-photos, .notes-photos { display: grid; gap: var(--photo-gap); }
 .bake-prints img, .season-photos img, .notes-photos img {
   display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--photo-radius);
@@ -780,6 +780,7 @@ blockquote cite a:hover, blockquote cite a:focus-visible {
 .photo-notes[open] summary::after { transform: rotate(225deg); }
 .notes-photos { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem var(--photo-gap); padding: .5rem 0 1.5rem; }
 .notes-photos img { aspect-ratio: 4/3; }
+.notes-photos .biscuit-bag img { aspect-ratio: 3/4; }
 @media (max-width: 639px) {
   .season-photos, .notes-photos { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 1.4rem; }
   .season-photos figure:first-child { grid-column: 1 / -1; }
