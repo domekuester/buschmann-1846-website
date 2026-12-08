@@ -91,7 +91,9 @@
       showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
     });
     viewer.addEventListener('close', function () {
-      if (opener) opener.focus({preventScroll: true});
+      if (opener && (document.activeElement === document.body || viewer.contains(document.activeElement))) {
+        opener.focus({preventScroll: true});
+      }
     });
   }
 
